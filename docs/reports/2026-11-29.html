@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-11-29 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-11-29</span>
+  </header>
+
+  <main class="report">
+<h1>2026-11-29 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 6 条。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>【AI大模型本地推理 11-29】核显也能跑本地大模型：核显也能跑本地大模型</h3>
+<p>bilibili · umRick · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1y213zzEHS" rel="noopener noreferrer">https://www.bilibili.com/video/BV1y213zzEHS</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：没有独显、只有核显的笔记本，能不能跑一个日常可用的本地大模型？显存、上下文、量化三者该怎么配。</p>
+<p><strong>关键方法 / 结论</strong>：思路是把「装得下」而不是「算得快」当第一约束。作者的机器是 Ryzen 9 7940HS + 64GB DDR5，给 Radeon 780M 核显划 8GB 作显存，用 llama.cpp 的 Vulkan 后端，线程设单并行、开 flash attention、KV cache 量化到 Q8、上下文开到 64K。模型侧选激活参数很少的 MoE（A3B 量级）+ Q4 量化权重，另配 FP16 视觉投影和 Q4 草稿模型做投机解码。实测 prefill 约 359 tok/s、decode 约 26 tok/s，日常问答、文档整理、私人笔记够用，写代码明显吃力。作者的取舍逻辑值得记：显存只有 8GB 时，压低激活量比降精度更有效，上下文和 KV 占用是要主动调的旋钮，不必急着换卡。</p>
+<p><strong>为什么推荐</strong>：面向 AI 大模型领域的本地推理选型，把「本地大模型必须独显」这个默认前提拆掉了：瓶颈不在峰值算力，而在显存能否同时装下权重与 KV，解决办法是低激活 MoE + KV 量化 + 上下文收敛。给出的参数组合可以直接照抄试跑。</p>
+<p><strong>适用场景</strong>：只有核显或轻薄本、想做私有化日常问答与文档整理时，先按这套参数跑通，再决定要不要加硬件；评估「本地能不能顶替网页版」时也可作低配基线。</p>
+<div class="item-fb" data-item-id="345619e797105878e4e35949460a836c72dee4aa" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型" data-title="【AI大模型本地推理 11-29】核显也能跑本地大模型：核显也能跑本地大模型" data-url="https://www.bilibili.com/video/BV1y213zzEHS" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>网页版明明更强，为啥还要本地跑？本地大模型的 4 个优势和 3 道门槛</h3>
+<p>bilibili · 亚里今天也要AI · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1Ez1yzWE2t" rel="noopener noreferrer">https://www.bilibili.com/video/BV1Ez1yzWE2t</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：网页版模型更强也更省事，为什么还要把模型搬到本地？本地部署到底换来什么、又要付出什么。</p>
+<p><strong>关键方法 / 结论</strong>：把本地部署拆成四条收益：一是数据不出机器——引三星员工把半导体设备源码贴进 ChatGPT、不到 20 天就全面禁用，又以思科 2024 年 2600 名安全从业者的调查（27% 机构曾至少暂时禁用生成式 AI）说明真正顾虑是数据一旦发出就不在自己手里；二是版本与可用性自主——DeepSeek 爆火时官网排队、GPT-5 上线直接撤掉 GPT-4o、Claude 给订阅加周用量上限，本地则版本自定、不限次、断网可用；三是成本可预期——本地按机器算固定成本，适合 7×24 常驻任务，偶尔问两句反而按次付费更便宜；四是可改——开源权重能用自己的数据微调、接私有资料库。再给三道门槛，第一道是开源与闭源仍有能力差（引用的榜单分数经字幕失真，只能看量级）。</p>
+<p><strong>为什么推荐</strong>：属于 AI 大模型方向的应用选型，给的是判断框架而不是参数：四条收益正好对应数据敏感、长时任务、高频调用、需要定制四类场景，能直接用来回答「什么该私有化、什么留在云端」。</p>
+<p><strong>适用场景</strong>：写私有化部署方案、做技术选型、或被问「为什么不用网页版」时；也适合团队内部科普，先讲收益再讲门槛，避免一上来就鼓吹本地。</p>
+<div class="item-fb" data-item-id="aadada3c4319408247ad35799795dbfef9e93d64" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,生成式AI,ChatGPT,开源模型" data-title="网页版明明更强，为啥还要本地跑？本地大模型的 4 个优势和 3 道门槛" data-url="https://www.bilibili.com/video/BV1Ez1yzWE2t" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>Agent专题（B站合集·15集）</h3>
+<p>bilibili · BinaryResearch · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/396933306/channel/collectiondetail?sid=9242491" rel="noopener noreferrer">https://space.bilibili.com/396933306/channel/collectiondetail?sid=9242491</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：从「会调用 API 的聊天模型」走到「能自己读文件、改代码、跑测试、看报错再修」的 Coding Agent，到底缺哪些构件和工程约束；以及怎样用 smolagents 从零把它跑起来。</p>
+<p><strong>关键方法 / 结论</strong>：合集分两条腿。前 10 集讲原理：Agent=模型+工具+环境+循环，最小闭环是 state→action→observation 反复；普通代码模型与 coding agent 的差别不在会不会写代码，而在能否形成「改→跑→报错→再改」的闭环，闭环三要素是能改变环境的动作、能判断对错的反馈（test oracle）、以及按反馈换动作的机制。长期任务靠五个机制：目标契约（交付什么、怎么算完成）、任务拆解成依赖图、四态状态机（待做/在做/待验证/完成）、把进度写进文件日志与 git 的持久记录、每轮只喂当前任务相关的切片。算力分配拆成三层——想得更深（单路径深挖）、想得更多（多候选比较）、检查得更多（跑测试拿外部反馈），再用自适应预算决定何时加算、何时停。论文部分讲 Reflexion（actor + evaluator + self-reflection，短期/长期记忆，用「语义梯度」代替参数更新）与 Tree of Thoughts（推理中途分支+评估剪枝）。后 5 集 EP1–EP5 是 smolagents 实操：CodeAgent 用 Python 代码代替 JSON 调用工具（可组合、能处理复杂结构）、additional_authorized_imports 控制可用模块、接 Langfuse/OpenTelemetry 看调用链，最后用 BM25 + 自建小知识库做不建向量库的 RAG，把检索封装成 tool 让 agent 自己决定何时检索。</p>
+<p><strong>为什么推荐</strong>：属于 AI 大模型方向的 Agent 工程，从定义、闭环、长任务状态机一路落到可运行代码，正好补上「只会调 API、不会做闭环」这段缺口；不是新闻解读，是能照着复现的教学链路，且把 test oracle、持久记录这类容易被忽略的工程点单独拎出来讲。</p>
+<p><strong>适用场景</strong>：已能写简单 ReAct demo、准备动手做第一个自建 coding / research agent 时；要加断点续跑、状态持久化、调用观测时回看第 3–5 集与 EP4；EP1–EP5 可直接当 smolagents 上手手册。</p>
+<div class="item-fb" data-item-id="8e0dfc80684a230b23f756c058d576e44e77081f" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,LLM,智能体,RAG,向量数据库,Token" data-title="Agent专题（B站合集·15集）" data-url="https://space.bilibili.com/396933306/channel/collectiondetail?sid=9242491" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>【AI大模型本地推理 11-29】双卡本地推理实测 Qwen 速度：双 RTX3090 本地实测悬念（bilibili · umRick · AI 大模型）：[可略读] 双 RTX3090 解锁后限 280W、配 32GB DDR5，在本机把一个大的 MoE 模型跑到均值约 200 tok/s、峰值 300 tok/s，结论是老卡靠量化与显存/带宽搭配仍能打（模型代号与量化名经字幕严重失真，数字只能当量级看）。 <a href="https://www.bilibili.com/video/BV1Ey15zBENE" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="0d8bc165ef9910df03427c56b3c8c76cf535d200" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="模型量化,AI大模型,大模型" data-title="【AI大模型本地推理 11-29】双卡本地推理实测 Qwen 速度：双 RTX3090 本地实测悬念" data-url="https://www.bilibili.com/video/BV1Ey15zBENE" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>无限のtokens进击（B站合集·3集）（bilibili · 莱迪娜的风声 · AI 大模型）：[一般相关] 三集都在教薅额度：腾讯小程序成长计划 10 亿 tokens 加云开发每月 4 万资源点、Croli 登录送 213 美元、HowToFix 送 55 美元并经 Magpie 转发给 Claude Code——本质是第三方中转与羊毛推广，要把 API Key 和会话交给代理方，条款与账号风险自负，只当信息了解、不建议照做。 <a href="https://space.bilibili.com/1755226/channel/collectiondetail?sid=9662281" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="07c52d4e0245dcffb6f06448b08df73c81a152b5" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,Claude,Gemini,Token" data-title="无限のtokens进击（B站合集·3集）" data-url="https://space.bilibili.com/1755226/channel/collectiondetail?sid=9662281" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<p><strong>其他相关</strong></p>
+<ul><li>计算机相关课程（B站合集·231集）（bilibili · 世界课程精选站 · 嵌入式 Linux）：[一般相关] 231 集公开课搬运合集（MIT/哈佛/斯坦福/台大等），列出的前 200 集里只有 63 集带字幕且总正文被 10 万字截断；与嵌入式沾边的是电路与电子、数字电路、数字通信、FPGA 计算系统、多核编程几门，合集简介自称含「Linux 系统编程与 Buildroot」但目录里查不到对应标题，其余大量为通用 CS 乃至中医、心理学、创意写作等无关课程——当课… <a href="https://space.bilibili.com/3546923621419032/channel/collectiondetail?sid=6683133" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="de2b052b4d798706a4204dccb8354b4514946e80" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,Linux基础,文件系统,进程管理,C语言,GCC,Buildroot,FPGA" data-title="计算机相关课程（B站合集·231集）" data-url="https://space.bilibili.com/3546923621419032/channel/collectiondetail?sid=6683133" data-report-date="2026-11-29">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

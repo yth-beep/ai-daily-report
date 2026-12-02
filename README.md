@@ -733,7 +733,7 @@ python scripts/collect_bilibili_local.py --json
 ### 17.6 测试
 
 ```bash
-python scripts/regression_test_stage7.py     # 70 项，全部用假插件，不联网
+python scripts/regression_test_stage7.py     # 74 项，全部用假插件，不联网
 ```
 
 覆盖：worker action 白名单（含源码扫描无写操作）、坏 JSON/空 stdin/非法参数、登录失效→3、风控→4、普通异常→5、字幕截断、正常采集字段、排除词/无命中/无字幕/过旧/重复标题过滤、重复运行幂等、`--recent-days`、发布时间未知的 keep/drop 两种策略、403/429 立即停止、`run_nightly` 与 `run_boot` 调用链。
@@ -1084,7 +1084,7 @@ C语言 / TinyML / 文件系统 / ESP32
 - `regression_test_stage11.py`：18/18（滚动窗口、同指纹多日期、同日重跑、旧标题兼容、URL/平台标记、AI/嵌入式独立搜索轮询、负权重不误判领域）。
 - 11/14→11/15 真实数据回放：8 条中识别出 4 条前一天重复内容；升级前会全部进入日报，升级后会过滤这 4 条。
 - 真实 B站只读 dry-run 使用 `端侧AI / 边缘AI / TinyML / ESP32`：8 个候选中 3 个无字幕被跳过，仍得到 1 条可总结的 ESP32 AI 语音智能体内容，证明新搜索词有效。
-- B站采集回归：70/70；抖音采集回归：107/107；夜间和生产入口回归均通过。
+- B站采集回归：74/74；抖音采集回归：107/107；夜间和生产入口回归均通过。
 
 ---
 
@@ -1144,4 +1144,28 @@ AI 输入对普通视频仍限制 2200 字符；`content_type=collection` 单独
 
 **排除词范围（2026-11-26 修正）**：合集正文是几十上百集字幕的合并，`广告`/`优惠` 这类词几乎必然出现（例如讲解 XSS「给用户弹个广告」、某一集里的课程优惠券），按全文匹配会把整条合集丢掉，连技术分集一起丢。现在 `content_type=collection` 的排除词只在标题（`title` + `collection_title`）上匹配；单视频维持标题 + 摘要。回归用例 `T2b`（`regression_test_stage3.py`）。
 
-真实 47P 验证：`BV1gcsB6WEkh` 被识别为 `multi_page`、47 集；首P和末P的指定 CID 字幕均可正常读取。回归测试 `regression_test_stage7.py` 为 **70/70**。
+真实 47P 验证：`BV1gcsB6WEkh` 被识别为 `multi_page`、47 集；首P和末P的指定 CID 字幕均可正常读取。回归测试 `regression_test_stage7.py` 为 **74/74**。
+
+---
+
+## 24. 手动停止当前采集（2026-12-02）
+
+项目根目录提供：
+
+```text
+停止当前信息采集.cmd
+```
+
+双击即可终止当前正在运行的 B站/抖音采集进程及其 worker/隐藏浏览器子进程。命令行等价于：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop_collect.ps1 -Reason "manual stop"
+```
+
+行为边界：
+
+- 这是一次性取消，不是长期暂停，不会禁用 `DailyReport-Boot / Collect / Nightly`。
+- 停止时会写入一个 10 分钟有效的 `state/collect.skip_once.json`，计划任务若自动重试，会消费该标记并跳过本轮，避免马上重新采集。
+- 标记被重试消费后即删除；若没有重试，也会在 10 分钟后过期。下一次正常定时采集会自动恢复。
+- 22:00 总结和发布不受影响，仍可使用已有数据出报。
+- 停止日志写入 `state/logs/manual-stop-*.log`。

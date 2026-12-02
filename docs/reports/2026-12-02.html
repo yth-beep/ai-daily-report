@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-12-02 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-12-02</span>
+  </header>
+
+  <main class="report">
+<h1>2026-12-02 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 6 条。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>AI日报（B站合集·62集）</h3>
+<p>bilibili · 两个人在吃饭 · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/158607886/channel/collectiondetail?sid=9385792" rel="noopener noreferrer">https://space.bilibili.com/158607886/channel/collectiondetail?sid=9385792</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：每天几十条 AI 新闻里，怎么分清「官方原文说了什么」和「二手转述夸大了什么」，不把传闻当事实写进汇报。</p>
+<p><strong>关键方法 / 结论</strong>：62 期日报每期先给头条，再逐条念官方口径并当场纠正转述偏差：内存合约价官方是环比涨一成到一成五，国内媒体写成两成；Meta 财报说的是「购物用户里超 1/4 客单破 200 美元」，被传成全体用户；OpenAI 五个月数千万条轨迹最高等级告警为零、中等级约千次，中文标题却写成「想关掉监控」，原文并无此说法。11 月几个节点值得记：Gemini 4 多个版本按档位定价并翻倍、Kimi K3.1 Pro 2.8 万亿参数权重免费开放、DeepSeek 把 App 能力 1:1 拆成 API、GPT-6.2 图像理解从 47.4% 升到 71.7%。每期结尾都附 HuggingFace / GitHub / 官方推文原始链接，可逐条回查。</p>
+<p><strong>为什么推荐</strong>：属于 AI 大模型侧的信息源治理问题：模型发布、定价、额度、跑分恰恰是最容易被转述扭曲的部分。它给的是「一条新闻 = 结论 + 原作者 + 口径差异」的写法模板，对做信息汇总比再多一条模型发布消息更有用。</p>
+<p><strong>适用场景</strong>：写日报周报、给组内做模型选型或成本说明、以及要引用「某模型降价一半」这类结论时，先用这里的原始链接核口径再落笔。</p>
+<div class="item-fb" data-item-id="73d700fbe487d4e7e35fe5f3e9306c1d1c919ab7" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,NPU,大模型,DeepSeek,豆包,通义千问,Kimi,ChatGPT" data-title="AI日报（B站合集·62集）" data-url="https://space.bilibili.com/158607886/channel/collectiondetail?sid=9385792" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>【全100集】目前B站最全最细的AI大模型-LLM WIKI零基础保姆级教程，2026最新版，包含项目实战！小白10分钟上手，一期视频带你从入门到精通！程序员（B站合集·72集）</h3>
+<p>bilibili · 落叶说IT · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV12z1CzeEDQ" rel="noopener noreferrer">https://www.bilibili.com/video/BV12z1CzeEDQ</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：企业业务规则没写成文字、智能体又不理解业务边界时，怎么让 Agent 真能回答「这单为什么没出库」并给出证据。</p>
+<p><strong>关键方法 / 结论</strong>：两条互补路线。一条是 OpenWiki：把业务规则、流程、边界做成带目录层级的本地 wiki 仓库，只做全文检索、按层级往下钻，不做向量检索，再用读页与查证两个 MCP 工具暴露给智能体，回答时逐条列出调用过的证据；关键在于分工——具体订单数据仍留在关系库，wiki 只放规则与流程。另一条是标准 RAG 工程链：Milvus 建库、Unstructured 高级解析 PDF、结构化 Markdown 合并标题、按语义切长文本、BGE-Large 密集向量配 BM25 稀疏向量混合检索。后半段讲 Harness 工程六层（上下文精细化、工具系统、执行编排、记忆与状态、约束与恢复、评估与观测），配 Langfuse 自托管做评估闭环，再补 Function Calling、MCP 服务端/客户端与 A2A 协议。</p>
+<p><strong>为什么推荐</strong>：AI 大模型侧的落地问题：它把检索拆成结构化 wiki 全文检索与语义向量检索两条路，并明确「什么该进 wiki、什么该留在数据库」，这一点正是多数 RAG 项目做糊的地方。Harness 六层与 Langfuse 评估闭环也给 Agent 工程提供了可对照的骨架。</p>
+<p><strong>适用场景</strong>：做第一个带知识库的 Agent 时看 9–28 集（RAG 全链路）；要给已有 Agent 补业务理解、或准备 Agent 岗位面试时看 30–58 集（Harness + 评估）；MCP 服务端与客户端实战看 63–71 集。</p>
+<div class="item-fb" data-item-id="e06679d4c69183a45e8a49a588c5460e816a305a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,AI大模型,大模型,LLM,OpenAI,Gemini,智能体" data-title="【全100集】目前B站最全最细的AI大模型-LLM WIKI零基础保姆级教程，2026最新版，包含项目实战！小白10分钟上手，一期视频带你从入门到精通！程序员（B站合集·72集）" data-url="https://www.bilibili.com/video/BV12z1CzeEDQ" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>AI日报（B站合集·264集）（bilibili · 阿梨Aria早鸟报 · AI 大模型）：[可略读] 264 集 AI 早/晚报存档，覆盖 5 月到 10 月底，目录可当半年的模型发布与订阅改价时间线用；但 200 条分集里只有 96 集有字幕、其余为预算内跳过，且多为旧闻，适合按模型名跳查，不宜当日报通读。 <a href="https://space.bilibili.com/3706950311217431/channel/collectiondetail?sid=8230777" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="fe160165d0c2507d1e1a599fb667f2bb2c66e63d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,NPU,端侧AI,模型量化,模型部署,AI大模型,大模型" data-title="AI日报（B站合集·264集）" data-url="https://space.bilibili.com/3706950311217431/channel/collectiondetail?sid=8230777" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【B站首发】！这才是2026年最全最细的《AI产品经理》教程，从零到精通，字节大佬整理的内部版，通俗易懂，学完即就业！！！ 大模型 | LLM（B站合集·59集）（bilibili · 李宏毅agent · AI 大模型）：[推荐] 59 集里前 48 集是通用产品经理课（需求调研、PRD、评审、UED、埋点），后 11 集才切到提示词与上下文工程，有实操的只集中在末尾三招：老上下文先总结压缩而非直接丢弃、超长回答存临时向量库按需取片段、工具返回先剥掉 HTML 等冗余标签；标题的「字节内部版」与结尾资料包属招生话术。 <a href="https://www.bilibili.com/video/BV1Ak1rzREBe" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="83632c2f48b17ec85c67f4c01b1d1b8568bb30e9" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,OpenAI,AI Agent,多模态,提示词" data-title="【B站首发】！这才是2026年最全最细的《AI产品经理》教程，从零到精通，字节大佬整理的内部版，通俗易懂，学完即就业！！！ 大模型 | LLM（B站合集·59集）" data-url="https://www.bilibili.com/video/BV1Ak1rzREBe" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AIGC-豆包负责带我看世界_665b3286bd62a06e968f77fcbcafedd3（bilibili · AI小豆包 · AI 大模型）：[一般相关] 豆包 AIGC 公益短片（盲人用户靠语音助手认路、读字、找气球），是生成式视频的能力展示，通篇没有模型、参数或使用方法，只能当 AIGC 叙事短片案例看。 <a href="https://www.bilibili.com/video/BV1y21CzfEwH" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="6c10acec0639210b98247f2daa998263852d30e0" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AIGC,豆包" data-title="AIGC-豆包负责带我看世界_665b3286bd62a06e968f77fcbcafedd3" data-url="https://www.bilibili.com/video/BV1y21CzfEwH" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<p><strong>其他相关</strong></p>
+<ul><li>上班日常记录（B站合集·40集）（bilibili · DIY机器人工房 · 嵌入式 Linux）：[一般相关] 40 集《上班日常记录》实为 26 届应届生的打工 vlog，字幕几乎全是配乐歌词，只有一两句提到「已烧入」的标签盒和机器人动作，没有可复用的嵌入式技术信息，属 #嵌入式 关键词误命中。 <a href="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="63a558e91e0f6b720202090694dd6a3a2cd32e5e" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="单片机" data-title="上班日常记录（B站合集·40集）" data-url="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" data-report-date="2026-12-02">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

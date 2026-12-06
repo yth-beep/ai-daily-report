@@ -1,72 +1,78 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-latest-report="2026-12-05" data-latest-hash="ae9efa6cead32fb0">
+<html lang="zh-CN" data-latest-report="2026-12-06" data-latest-hash="156616dc2a1cb048">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-kind" content="normal">
-<title>2026-12-05 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<title>2026-12-06 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
 <link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
 <script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
 <script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
 <script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
-<meta name="report-latest-date" content="2026-12-05">
+<meta name="report-latest-date" content="2026-12-06">
 <meta name="report-latest-stable" content="true">
 </head>
 <body>
 <div class="wrap">
-  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-05 日报 · 每日 22:00 自动更新</div>
+  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-06 日报 · 每日 22:00 自动更新</div>
   <header class="site-header">
     <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
-    <span class="date-badge">2026-12-05</span>
+    <span class="date-badge">2026-12-06</span>
   </header>
 
   <main class="report">
-<h1>2026-12-05 信息日报</h1>
-<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
-<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
-<blockquote>采集 3 条。</blockquote>
+<h1>2026-12-06 信息日报</h1>
+<blockquote>本日报为 <strong>未AI总结</strong>。</blockquote>
+<blockquote>采集 6 条。</blockquote>
 <h2>AI 大模型</h2>
-<p><strong>重要内容</strong></p>
-<h3>【AI大模型本地推理 12-05】单卡 R9700 跑 Qwen4 实测：一张 AMD 卡，跑 Qwen4 的真实成绩</h3>
-<p>bilibili · umRick · AI 大模型</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV1hKkYziERw" rel="noopener noreferrer">https://www.bilibili.com/video/BV1hKkYziERw</a></p>
-<p><strong>推荐等级</strong>：推荐</p>
-<p><strong>核心问题</strong>：一张 32GB 的 AMD 专业卡（R9700）在 64K 上下文下跑 35B 4bit 模型时，KV cache 到底要不要量化、不同后端的差距有多大。</p>
-<p><strong>关键方法 / 结论</strong>：对比做得很干净：同一台机器、同一套 better-bench 0.6.0（quick 模式、每个类别跑 5 遍、64K 上下文、thinking 模式、N-gram 默认放系统内存），llama.cpp 与另一后端互为参照。作者自己认为最值得抄走的结论是：KV 保持原生 bf16 相比量化版几乎没有速度惩罚，所以干脆不压——上下文一长，真正吃显存的是 KV cache 而不是权重。速度体感接近常用的小体量 flash 级模型，显存占用更低、上下文还能继续往上推，但百万级上限他本人还没压过，也有人反馈超过一定长度会出问题。</p>
-<p><strong>为什么推荐</strong>：归属 AI 大模型本地推理：给的不是一次跑分排名，而是一条可迁移的显存取舍准则（长上下文优先保 KV 精度，别把压缩功夫花错地方）加一套可复现的同机对比方法，换卡换模型都能照这个框架重测。</p>
-<p><strong>适用场景</strong>：在用 32GB 级单卡规划 64K 以上长上下文本地部署、或正在纠结「KV 量化开不开」的阶段；先按同机同 harness 复跑一遍，再决定要不要压 KV，别直接采信单次跑分。</p>
-<div class="item-fb" data-item-id="2ab01ab457e105e78a380b538efc24628418e73a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型" data-title="【AI大模型本地推理 12-05】单卡 R9700 跑 Qwen4 实测：一张 AMD 卡，跑 Qwen4 的真实成绩" data-url="https://www.bilibili.com/video/BV1hKkYziERw" data-report-date="2026-12-05">
-  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
-  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
-  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
-  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div>
-<h3>源码没文档，Agent怎么答对？从零学LLM Wiki：反推业务、生成仓库、接入检索｜代码知识库｜MCP｜增量更新-码士集团AI大模型（B站合集·46集）</h3>
-<p>bilibili · Java技术那些事儿 · AI 大模型</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV13KkYziEZk" rel="noopener noreferrer">https://www.bilibili.com/video/BV13KkYziEZk</a></p>
-<p><strong>推荐等级</strong>：强烈推荐</p>
-<p><strong>核心问题</strong>：公司代码堆了七八年、文档早没人维护，怎么让 Agent 排障时答得对、还能说清结论出自哪几行代码——46 集分三条线回答：LLM Wiki 知识资产、RAG 工程链路、Claude Code 接入。</p>
-<p><strong>关键方法 / 结论</strong>：①LLM Wiki（基于开源 OpenWiki）：业务无文档时直接读源码与表结构反推规则，产出 5 个主题页 Markdown（索引/章节）+ 106 条 claims + 222 条证据引用，每条 claim 标注来源文件与行号区间，形成可审的证据链；用 openwiki.ignore 白名单（gitignore 语法）限定读哪些文件、外加一份提示词简报要求「只从真实源码取值、不从旧页面猜」；首次 --init，源码变动后 --update 按每页 SHA 指纹判断哪些页要重写并追加，不整库重建；MCP 只暴露 search（先匹配 Markdown front-matter 元数据再读正文）和 read（取证据）两个工具，自托管同机走 stdio，跨机才用 streamable HTTP。②RAG：Milvus 本地 standalone 与企业服务器 docker 两套部署、增删改查与 Collection/索引；PDF 走简单解析或 Unstructured hi_res（poppler 版面 + tesseract OCR + YOLO 检测），Markdown 用 Unstructured 保留标题父子层级、合并标题后再对超长段落按语义切；BGE 密集向量 + BM25 稀疏向量做混合检索再重排，元数据落成动态字段供过滤查询。③Claude Code：安装与环境变量配模型（ANTHROPIC_BASE_URL/AUTH_TOKEN/模型名）、/init 生成 CLAUDE.md、default / accept edits / plan 三种权限模式（shift+tab 切换）、.mcp.json 接 stdio（java -jar + JDK17）与 HTTP（http://ip:8090/mcp）、个人级与项目级 Skill（.claude/skills/&lt;技能名&gt;/SKILL.md，元数据区 + 指令区渐进披露）。</p>
-<p><strong>为什么推荐</strong>：归属 AI 大模型：把「业务知识怎么变成 Agent 可检索、可追溯的资产」讲成了能照着做的工程链路，并把 Wiki（结构化全文检索 + 证据链）与 RAG（向量检索）的分工讲清楚——这两者不冲突但不能互相替代，是当前做企业知识库最容易搞混的一步。</p>
-<p><strong>适用场景</strong>：正在给存量项目补代码/业务知识库、或准备把 Claude Code 接进真实工程时按块查阅：先照前 8 集搭一个最小 Wiki 闭环（能查、能给出处），再补 RAG 的解析、切分与混合检索，最后配 MCP 工具与 Skill。集内穿插课程推销段落，可跳过。</p>
-<div class="item-fb" data-item-id="fe07721a271dca759093e2f40944a0e2030625e6" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,Claude,智能体,多模态,提示词" data-title="源码没文档，Agent怎么答对？从零学LLM Wiki：反推业务、生成仓库、接入检索｜代码知识库｜MCP｜增量更新-码士集团AI大模型（B站合集·46集）" data-url="https://www.bilibili.com/video/BV13KkYziEZk" data-report-date="2026-12-05">
-  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
-  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
-  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
-  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div>
 <p><strong>其他相关</strong></p>
-<ul><li>科普｜你想知道关于 AI 大模型的一切都在这里（bilibili · 过拟合青年 · AI 大模型）：[推荐] 40 分钟一镜到底的 LLM 科普动画：从「汉字先变 token」讲起，用 GPT-4 分词器实测「今天天气不错」被切成 7 个 token、apple 与前置空格 apple 编号不同、strawberry 被切成 s/t/r/a/w/berry 三段，解释模型为何数不对字母；字幕只覆盖开头约 1200 字，后段需要看原片。 <a href="https://www.bilibili.com/video/BV1oW11zpE6B" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="a10c38dddc1e7ad75a07b8066bf0b2888ca817bc" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,OpenAI,多模态,Token,Transformer" data-title="科普｜你想知道关于 AI 大模型的一切都在这里" data-url="https://www.bilibili.com/video/BV1oW11zpE6B" data-report-date="2026-12-05">
+<ul><li>【AI大模型本地推理 12-06】Qwen4-35B-A3B 的三点五比特瘦身实验：GSQ 与 RCO 量化版 Qwen4-35B-A3B 发布（bilibili · umRick）｜AI 大模型：350亿参数 每个token只激活30亿的Q端 M4被压到3.5 个比特还能不能跑 先说背景 q gun4到35 B杠A3B是个稀疏专家 混合模型总参数350亿 每个token只激活30亿 40层里30层用gated delta net线性… <a href="https://www.bilibili.com/video/BV1xrCMzbEWC" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e191bc83084a2a09f0f91ddc4e8582a503485d77" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="GDB,AI大模型,大模型,Token" data-title="【AI大模型本地推理 12-06】Qwen4-35B-A3B 的三点五比特瘦身实验：GSQ 与 RCO 量化版 Qwen4-35B-A3B 发布" data-url="https://www.bilibili.com/video/BV1xrCMzbEWC" data-report-date="2026-12-06">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>画画（还未分类）（B站合集·61集）（bilibili · 无敌的铲铲）｜AI 大模型：B站UGC合集《画画（还未分类）》，共 61 集。 分集目录： 1. 索尔古德曼绘画（BV1xxyRYSErc） 2. 索尔古德曼绘画，但是遍体鳞伤（BV1pEqcYgEpT） 3. 阳和平未明子绘画（BV1wnk3Y7E5W） 4. 原创… <a href="https://space.bilibili.com/351923414/channel/collectiondetail?sid=4180249" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e8331845633459a6886d73cc2bc5aaa5e6b5330e" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,DeepSeek" data-title="画画（还未分类）（B站合集·61集）" data-url="https://space.bilibili.com/351923414/channel/collectiondetail?sid=4180249" data-report-date="2026-12-06">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>我把deepseek-v4.1-flash1017接进了小项目：满血高速高并发，3元2亿Token试错不烧心（bilibili · 迷离在这J里鸭）｜AI 大模型：说实话 用大模型久了 最在意的就是别太费钱 我最近在用的这个键 主推deep sk v 4.1flash 平时主要拿它写代码 改bug 顺带写写短文 整理下素材都挺炫 小三块钱21token算下来是真不贵 随便跑也不心疼 借口言文挂着用 不… <a href="https://www.bilibili.com/video/BV1AHCNz1EZt" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e393ec6e8d8a40c3628085cd2db05eaf93c86a61" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,Token" data-title="我把deepseek-v4.1-flash1017接进了小项目：满血高速高并发，3元2亿Token试错不烧心" data-url="https://www.bilibili.com/video/BV1AHCNz1EZt" data-report-date="2026-12-06">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div></li></ul>
 <h2>嵌入式 Linux</h2>
-<blockquote>本期没有新的可推荐内容。</blockquote>
+<p><strong>重要内容</strong></p>
+<h3>单片机学习（B站合集·441集）</h3>
+<p>来源：bilibili · 作者：六哥单片机编程 · 领域：嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/3546917048944893/channel/collectiondetail?sid=6412284" rel="noopener noreferrer">https://space.bilibili.com/3546917048944893/channel/collectiondetail?sid=6412284</a></p>
+<p>反馈调整：+2.5</p>
+<p><strong>核心问题</strong>：单片机学习（B站合集·441集）（据标题）</p>
+<p><strong>关键方法 / 结论</strong>：B站UGC合集《单片机学习》，共 441 集。 分集目录： 1. 为什么你感觉单片机学了和没学一样？（BV1EmJ9zUEeF） 2. 单片机学习代码要不要背下来？（BV1wpnbzXEf2） 3. 单片机必须要搞懂的基础硬件知识点（BV1QungzUEkW） 4. 有这样的疑问那你单片机肯定没学好（BV1aGnHzjEuY） 5. 掌握这个方法可以少走很多弯路（BV1okndz9EUQ） 6. 单片机的学习快别人十倍（BV1dgnUzaEkt） 7. 单片机的学习快别人十倍（BV1cxxtz8ERk） 8. 10天就可以学单片机了（BV1qNxezME2d） 9. 学完32换其他芯片就不会了…</p>
+<p><strong>适用场景</strong>：关注「文件系统、C语言、GPIO、UART」方向时参考；属于「嵌入式 Linux」。</p>
+<blockquote>说明：核心问题来自标题，「关键方法 / 结论」摘自采集到的字幕/简介原文，适用场景由命中关键词推断；本次未做 AI 提炼。</blockquote>
+<div class="item-fb" data-item-id="1e1ae5397511ddd555d56dfa15593a7355eea758" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="文件系统,C语言,GPIO,UART,SPI,MQTT,Linux驱动,MCU" data-title="单片机学习（B站合集·441集）" data-url="https://space.bilibili.com/3546917048944893/channel/collectiondetail?sid=6412284" data-report-date="2026-12-06">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>Linux调试实战手册（B站合集·34集）（bilibili · Linux内核笔记）｜嵌入式 Linux：B站UGC合集《Linux调试实战手册》，共 34 集。 分集目录： 1. 嵌入式调试：逻辑分析仪的使用（BV1sDDLYQEGq） 2. Linux调试工具：fdisk的使用技巧（BV1ZD421K7VH） 3. Linux调试技巧：通过… <a href="https://space.bilibili.com/244128283/channel/collectiondetail?sid=4066413" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="ac6af39f205c460fe9f186d7e6e86fce2c35937e" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="Linux命令,文件系统,权限,C语言,I2C,UART,SPI,设备树" data-title="Linux调试实战手册（B站合集·34集）" data-url="https://space.bilibili.com/244128283/channel/collectiondetail?sid=4066413" data-report-date="2026-12-06">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>有一点基础的嵌入式Linux入门教程（B站合集·30集）（bilibili · WwuSama）｜嵌入式 Linux：B站UGC合集《有一点基础的嵌入式Linux入门教程》，共 30 集。 分集目录： 1. 【嵌入式Linux入门教程 01】VMware 安装 Ubuntu 26.04｜从零搭建 Linux 学习环境（BV12fJe6bEZd） 2. 【嵌… <a href="https://space.bilibili.com/3546716263418536/channel/collectiondetail?sid=9345279" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="003b82bbc907b43d7808d6ae53e7d4c2f4f14090" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,Linux基础,Linux命令,文件系统,权限,C语言,GCC,Makefile" data-title="有一点基础的嵌入式Linux入门教程（B站合集·30集）" data-url="https://space.bilibili.com/3546716263418536/channel/collectiondetail?sid=9345279" data-report-date="2026-12-06">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
 <h2>未分类</h2>
 <blockquote>本期没有新的可推荐内容。</blockquote>
-<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<blockquote>如需 AI 总结，请在 config/runtime.json 配置 summarizer.command。</blockquote>
 <div class="key-modal" id="key-modal" hidden>
   <div class="key-modal-backdrop"></div>
   <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">

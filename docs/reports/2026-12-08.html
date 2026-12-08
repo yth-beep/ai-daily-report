@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-12-08 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-12-08</span>
+  </header>
+
+  <main class="report">
+<h1>2026-12-08 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 7 条。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>面试官问：Agent写SQL查营收，编个假字段把千万算成百万，你怎么治？-码士集团AI大模型</h3>
+<p>bilibili · 马士兵老师 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1kDkfzhEvV" rel="noopener noreferrer">https://www.bilibili.com/video/BV1kDkfzhEvV</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：Agent 直接对着几百张原始表裸写 SQL 时，怎么同时挡住字段编造、财务口径漂移和打爆生产库这三类事故。</p>
+<p><strong>关键方法 / 结论</strong>：给企业级问数控出三道防线：①动态表结构召回，用向量检索加外键关系图谱从 500 张表里只捞最相关的 top5，并附高频维度的真实枚举值样本与已验收的黄金查询模板，避免“金额字段十几个同名异列”把上下文撑爆后注意力失焦；②统一语义指标层，把净营收、复购率、毛利率的口径跟表关联锁死在语义层，模型只输出“指标名＋维度＋筛选条件”的结构化查询，再由确定性编译器翻成 SQL，从源头消灭漏写状态过滤条件导致笛卡尔积把金额翻倍；③只读沙箱执行，不裸连主库。文中点明两类隐性失败：把建表语句全塞进提示词反而越查越错，以及语句能跑通、结果却错到离谱。</p>
+<p><strong>为什么推荐</strong>：属 AI 大模型方向的 Agent/Text2SQL 落地：把准确率问题还原成上下文裁剪、口径收口、权限隔离三个可检查的工程约束，而不是靠写更长的提示词。</p>
+<p><strong>适用场景</strong>：做企业智能问数、BI 问答或 Agent 接数据库的立项与方案评审阶段；字幕只有约 1200 字并在“落实到网关”处截断，第三道防线的实现细节需回原视频核对。</p>
+<div class="item-fb" data-item-id="8591e394dc13c253ca5a0743c539eb3f5c815d06" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,提示词" data-title="面试官问：Agent写SQL查营收，编个假字段把千万算成百万，你怎么治？-码士集团AI大模型" data-url="https://www.bilibili.com/video/BV1kDkfzhEvV" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>【2027最新】程序员企业知识库实战：GraphRAG+LLM Wiki+MCP一次讲透｜AI大模型码士集团（B站合集·49集）</h3>
+<p>bilibili · 码士集团-小婵 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV112kfzPECv" rel="noopener noreferrer">https://www.bilibili.com/video/BV112kfzPECv</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：企业知识库该在传统 RAG、GraphRAG 和 LLM Wiki 之间怎么分工，以及怎么用 MCP 把带证据链的 Wiki 接进 Agent 当记忆与问答底座。</p>
+<p><strong>关键方法 / 结论</strong>：先按材料性质分工：条款手册与产品参数用传统 RAG（把检索、权限、引用做扎实就能覆盖大部分问答），术语关系复杂的金融/物流/医疗用 GraphRAG 沿关系找线索，少量但反复复用的流程与规则用 LLM Wiki——由模型先把资料整理成 Markdown 目录结构并构建证据链，再由 Agent 检索读取。落地侧依次演示 OpenWiki 安装与增量更新、MCP 三种传输（stdio 还是 SSE）与九步调用链、进源码读 MCP 服务、用 Milvus 建库（一句话切 1024 维向量、切片入库、检索片段回填提示词）、TwoStepRAG／AgenticRAG／HybridRAG 三种检索编排，以及 LoRA 微调前先做一次检索基线的对照实验。</p>
+<p><strong>为什么推荐</strong>：这是 AI 大模型侧的 RAG 与 Agent 记忆主线，把“选型—证据链—MCP 接入—检索编排—微调对照”串成一条可复现的工程链，对应 2026 年企业落地和面试追问项目细节的现实需求。</p>
+<p><strong>适用场景</strong>：正在做企业知识库、客服问答或 Agent 长期记忆的项目阶段，或准备把 RAG 项目写进简历之前；第 10–13 集与 46–49 集是学员权益与求职答疑，可跳过。</p>
+<div class="item-fb" data-item-id="8c0a3c844ab373206ed55166a39ecd94c42c922b" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,AI大模型,大模型,LLM,豆包,OpenAI,智能体" data-title="【2027最新】程序员企业知识库实战：GraphRAG+LLM Wiki+MCP一次讲透｜AI大模型码士集团（B站合集·49集）" data-url="https://www.bilibili.com/video/BV112kfzPECv" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>【B站首推】2026年大模型零基础全套入门保姆级课程，台大李宏毅《AI Agent》，大模型学习入门到进阶必备教学！--人工智能/机器学习/深度学习/LLM（B站合集·48集）</h3>
+<p>bilibili · 李宏毅agent · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1XYCczDEUh" rel="noopener noreferrer">https://www.bilibili.com/video/BV1XYCczDEUh</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：AI 到底能不能自己定义学习目标、自己变强，离“AI 研发下一代 AI”还有多远。</p>
+<p><strong>关键方法 / 结论</strong>：把机器学习拆成“找什么函数—候选函数集合—用梯度下降挑最优”三步，指出前两步原本由人拍板，自我成长就是把这里的“人”逐步换成模型自己：先讲模型如何在无人工标注时自定 loss，再用 benchmark 充当人类真正想要的 L̂ 来验收进化是否成功，并说明“宣称 self-improving 的论文其实都还留着不同程度的人类介入”。2026 版两集以“跨越卢比孔河”为线索，引用了 Anthropic 联合创始人文章中“2028 年底有 60% 概率 AI 研发不再需要人类”的说法作为讨论起点；合集另含旧版《生成式 AI》课程与 Transformer、训练/后训练、Model Editing、Model Merging、语音语言模型等讲座。</p>
+<p><strong>为什么推荐</strong>：属 AI 大模型的基础理论课：把“自我进化”这类热词还原成“loss 由谁定义、用什么基准验收”两个可检验的问题，用来建立判断力比追新闻有用。</p>
+<p><strong>适用场景</strong>：想系统补 LLM 训练/后训练与 Agent 原理的学习阶段；48 集里有 28 集无字幕（多是作业与后半段课程），这些只能按目录标题定位，不能据标题推断讲授内容。</p>
+<div class="item-fb" data-item-id="42c3e677f9fc745bee1310796e82016f0bddaa0f" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,生成式AI,DeepSeek,Kimi,ChatGPT,OpenAI,Gemini" data-title="【B站首推】2026年大模型零基础全套入门保姆级课程，台大李宏毅《AI Agent》，大模型学习入门到进阶必备教学！--人工智能/机器学习/深度学习/LLM（B站合集·48集）" data-url="https://www.bilibili.com/video/BV1XYCczDEUh" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>AI新闻（B站合集·91集）（bilibili · 进化中的阿陈 · AI 大模型）：[推荐] 91 集 AI 新闻里真正有价值的是辟谣式核对——用知识截止日期推翻“新模型偷跑”、用 METR 报告区分综合分与自主时长，但标题普遍是夸张断言，字幕也只覆盖到第 64 集。 <a href="https://space.bilibili.com/2070038273/channel/collectiondetail?sid=9050525" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="0b839a82aafe8d2d7ecaccc79c9518e049a6bd1e" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,DeepSeek,豆包,通义千问,Kimi" data-title="AI新闻（B站合集·91集）" data-url="https://space.bilibili.com/2070038273/channel/collectiondetail?sid=9050525" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI科普小饭桌（B站合集·46集）（bilibili · 电子动物园 · AI 大模型）：[推荐] 46 集短科普，每集 600–800 字讲清一个概念或争议（Agent 与聊天 AI 的区别、Token 与逐字生成、蒸馏与 Anthropic 的违规账号指控、影子 AI 的三组调查数据），可当入门术语表按需翻。 <a href="https://space.bilibili.com/25028553/channel/collectiondetail?sid=9087282" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="278459156ae44bd638b69db4d0b6a90bf737b494" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,生成式AI,OpenAI,Gemini,智能体,模型训练,提示词" data-title="AI科普小饭桌（B站合集·46集）" data-url="https://space.bilibili.com/25028553/channel/collectiondetail?sid=9087282" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>智能学院（世界名校精品课，持续更新中）（B站合集·150集）（bilibili · 无为斋主 · AI 大模型）：[可略读] 150 集名校公开课索引（哈佛 CS50 AI、华盛顿大学数据科学与强化学习、Caltech 从数据中学习、NYU 深度学习等），当课程地图用；51 集无字幕，且不少条目是同一门课的重复搬运。 <a href="https://space.bilibili.com/587373830/channel/collectiondetail?sid=6486276" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="910e8f1f364f5125f209d015f1f44dc0084b1856" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,C语言,大模型,LLM,生成式AI,AIGC,DeepSeek,Kimi" data-title="智能学院（世界名校精品课，持续更新中）（B站合集·150集）" data-url="https://space.bilibili.com/587373830/channel/collectiondetail?sid=6486276" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI日报（B站合集·195集）（bilibili · 渐近自由JJZY · AI 大模型）：[可略读] 195 集 AI 日报存档，单集十余条快讯且带具体基准与价格，但字幕只到第 73 集（9 月中），最近三个月的更新不在正文内，只能当行业时间线翻。 <a href="https://space.bilibili.com/1802759954/channel/collectiondetail?sid=8305190" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="f5c78671c0bb426b07da3b49346b16c9f218e5d8" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,AI大模型,大模型,LLM,AIGC,DeepSeek,豆包" data-title="AI日报（B站合集·195集）" data-url="https://space.bilibili.com/1802759954/channel/collectiondetail?sid=8305190" data-report-date="2026-12-08">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-12-09 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-12-09</span>
+  </header>
+
+  <main class="report">
+<h1>2026-12-09 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 16 条（另过滤 1 条不相关内容）。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>拍5张照片，让4个AI复刻零件：谁装得回去？Claude、ChatGPT、Gemini、本地DeepSeek实测</h3>
+<p>bilibili · 汤包实验室 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1RSC3zSEpG" rel="noopener noreferrer">https://www.bilibili.com/video/BV1RSC3zSEpG</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：只给五张照片加一张尺寸表，让不同 AI 各自画一个能直接 3D 打印、还能装回原卡口的替换零件，到底哪家能用——以及「装得回去」该怎么验，才不是靠肉眼看着像。</p>
+<p><strong>关键方法 / 结论</strong>：先把题面做成可控实验：四家拿到完全相同的东西（五张照片 + 一张尺寸表）、每次开新对话、最多跑 60 分钟、不准上网、不许反问时按同一份回答表回复；每个零件先跑两次，两次理解不一致才补第三次。验收不看渲染图：先在电脑上切几刀看截面，再把一端切 15mm 打印出来插原件卡口，「插得进去、不晃」才算数。已跑出的差异很具体：ChatGPT 最快（约 5 分钟）且忠实照抄 4.01mm 的缝宽，但外形跟原件不像；Claude 每次十几分钟、三次给了三种结构，却是唯一先停下来反问「槽宽从哪里量」的，还自己用照片里的卷尺校正比例、发现照片拍歪了 8 度先转正再量；Gemini 首次的外形最像原件；本地 DeepSeek 三次三个答案、首轮做出一根中空方管。第二题的 L 支架三家云端结构一致、都能插进去，差别在加强筋放正面还是挪到贴床面（为了免支撑）。</p>
+<p><strong>为什么推荐</strong>：这是一次把「多模态模型能不能干工程活」落到可打印零件上的对照实验，价值不在排名而在方法：题面控制、多次重复、物理验收（截面 + 试装），正好补上评估多模态能力时最缺的那一段。同时也暴露了工具行为差异——谁先反问、谁偷看自己上一轮的答案，这些都是选 Agent 工具时要看的。</p>
+<p><strong>适用场景</strong>：做多模态或 Agent 选型、或需要「图片→可制造几何」的项目时，直接照它的验收流程（切截面 + 15mm 试装）设计自己的评测；也可当 Claude Code、Codex、Antigravity 等工具在长任务上行为差异的观察样本。</p>
+<div class="item-fb" data-item-id="f7c6cecdfdf136c125f7393a1314e9d43a0b24c1" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,ChatGPT,Claude,Gemini" data-title="拍5张照片，让4个AI复刻零件：谁装得回去？Claude、ChatGPT、Gemini、本地DeepSeek实测" data-url="https://www.bilibili.com/video/BV1RSC3zSEpG" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>【中配】高中生独自造出450万参数新模型：不用Token、无限记忆，LLM要被替代了？（B站合集·2集）（bilibili · EdgeAITech · AI 大模型）：[推荐] 450 万参数的概念验证模型用状态空间模型 + 循环追踪单元（RTU）+ 连续字节流替代 token 与固定上下文窗口，声称可实时训练、近乎无限记忆、天然多模态，已 MIT 开源；但只有五分钟讲解、没有对比实验，「无限记忆」应视为待验证主张，别当成 LLM 的替代结论。 <a href="https://www.bilibili.com/video/BV1RQ1AzPE3U" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="b2a10044ae1ef6486edd2a6ba74956b1c1987e02" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="LLM,多模态,模型训练,上下文窗口,Token" data-title="【中配】高中生独自造出450万参数新模型：不用Token、无限记忆，LLM要被替代了？（B站合集·2集）" data-url="https://www.bilibili.com/video/BV1RQ1AzPE3U" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>最新 Strata版 来了，6GB 显卡就能跑！Qwen4-35B-A3B 最开放版 AI 大模型一键本地部署｜2倍加速、100万上下文、图片识别（bilibili · X超哥来了 · AI 大模型）：[推荐] 演示 Stratia 新版（0.2.29）一键部署 Qwen4-35B-A3B：宣称 6GB 显卡可跑、100 万上下文、新增图片识别，并能在标准模式与加速模式间切换对比速度，还支持局域网共享与手机扫码访问 web UI；型号、版本号与每秒 token 数均为口播转写，需回原片核对。 <a href="https://www.bilibili.com/video/BV1DeChzaEzu" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="c96cf1daf794d404c9f51443818b15df4b94a8f5" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,Token" data-title="最新 Strata版 来了，6GB 显卡就能跑！Qwen4-35B-A3B 最开放版 AI 大模型一键本地部署｜2倍加速、100万上下文、图片识别" data-url="https://www.bilibili.com/video/BV1DeChzaEzu" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AIGC（B站合集·95集）（bilibili · 设计师言炎 · AI 大模型）：[可略读] 95 集 AIGC 设计与 AI 视频教程，覆盖商业化出图（先定品牌再做页面、logo 矢量化）、4K 交付门槛、镜头/打光/情绪词典与人物一致性技巧；偏设计岗生产工作流，跟 LLM 工程与嵌入式主线关系弱，按需挑几集看即可。 <a href="https://space.bilibili.com/11289631/channel/collectiondetail?sid=7925003" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="546afd5d6e5fed4245a8982eb40e499905f7f3af" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AIGC,智能体,提示词,Token,视频生成" data-title="AIGC（B站合集·95集）" data-url="https://space.bilibili.com/11289631/channel/collectiondetail?sid=7925003" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>智能体工程实战: 从AI编程到智能体工程师的跃迁（B站合集·3集）（bilibili · Theitzy资源网 · AI 大模型）：[推荐] TAC（战术智能体编程）课程前三讲（原课共八讲）把「会写提示词」推进到「造会自动跑的系统」：12 个杠杆点（内部四项是上下文/模型/提示/工具，外部八项围绕代理交互）、SDLC 五步（计划-编码-测试-评审-文档）、把计划当提示并沉淀成可复用模板与 ADW 工作流，还给了评估进度的 KPI 思路；是翻译课程站的切片，只有 3 集且夹课程推销，方法论可先拿走。 <a href="https://www.bilibili.com/video/BV13ZCezCEeb" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="3ce2bc5d028894ee0bbb1c005df7d25af752d87d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="生成式AI,Claude,Gemini,智能体,提示词" data-title="智能体工程实战: 从AI编程到智能体工程师的跃迁（B站合集·3集）" data-url="https://www.bilibili.com/video/BV13ZCezCEeb" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>五分钟讲透什么是Token词元，了解大模型工作原理，小白科普（bilibili · 你虫子哥啊 · AI 大模型）：[推荐] 用 BPE 子词切分讲清 token：文字先被分词器切块、再编码成 ID，词表约 5 万到十几万，所以模型会数不清 strawberry 里有几个 r、也按 token 计费；适合给完全零基础的人当第一课。 <a href="https://www.bilibili.com/video/BV1shCezwEQF" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="d50221b5b90a198495e2174baaa1c1d6f55a39ca" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,Gemini,Token,Transformer" data-title="五分钟讲透什么是Token词元，了解大模型工作原理，小白科普" data-url="https://www.bilibili.com/video/BV1shCezwEQF" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>谷歌Gemini最新大模型来了（bilibili · 爱搞机的靓仔杰 · AI 大模型）：[一般相关] 仅 200 字的口播，称谷歌在灰度一个尚未发布的新模型、并让该模型接管项目以验证效果，型号与结论都无法核实（转写也含糊），当传闻看，不要采信效果描述。 <a href="https://www.bilibili.com/video/BV1WeCezFEWu" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="6916ccd0ace4289ffd03e41ec2b2951035da004a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,Gemini" data-title="谷歌Gemini最新大模型来了" data-url="https://www.bilibili.com/video/BV1WeCezFEWu" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>夯到爆！genoffice一款聚合了word、excel、ppt、pdf、html、markdown文档还有ai大模型，操作丝滑不卡顿，可本地离线编辑保存！（bilibili · 阿羽爱分享 · AI 大模型）：[一般相关] 介绍一款可本地离线使用、聚合 Word/Excel/PPT/PDF/HTML/Markdown 的开源办公套件，并称登录后可接 AI；全片只有功能罗列与界面演示，没有实测与来源，按工具广告看。 <a href="https://www.bilibili.com/video/BV1UmCvzuEuC" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="5ad569fc2b119e07c7e707d00f35fbfc92850d57" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型" data-title="夯到爆！genoffice一款聚合了word、excel、ppt、pdf、html、markdown文档还有ai大模型，操作丝滑不卡顿，可本地离线编辑保存！" data-url="https://www.bilibili.com/video/BV1UmCvzuEuC" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI分享（B站合集·372集）（bilibili · Jasonw_ · AI 大模型）：[可略读] 372 集「每日 GitHub 项目」短视频合集，绝大多数是无损放大、摸鱼工具、小游戏、书签导航、媒体下载这类小工具，技术密度低、字幕转写混乱，只适合当项目索引随手翻，别指望系统学习。 <a href="https://space.bilibili.com/515777567/channel/collectiondetail?sid=4078957" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="c023c539c0473fe64f3635877cef89907548c2e4" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,LLM,DeepSeek,多模态,提示词,推理模型,Token" data-title="AI分享（B站合集·372集）" data-url="https://space.bilibili.com/515777567/channel/collectiondetail?sid=4078957" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>Al前沿晚报（B站合集·28集）（bilibili · Al早知道 · AI 大模型）：[推荐] 28 期 AI 晚报（自 11 月初起），按天汇总模型发布、订阅限额与封号、榜单排名、开源权重和算力基建动态，单条附官方口径；信息密度高但更新极快、二手转述多，看最新一期追进展即可，不宜当长期资料引用。 <a href="https://space.bilibili.com/3546878501193755/channel/collectiondetail?sid=9511087" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="7a8e4fdf852a947491fb11e84efb67f0f4455db3" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,DeepSeek,豆包,通义千问,Kimi,ChatGPT,OpenAI" data-title="Al前沿晚报（B站合集·28集）" data-url="https://space.bilibili.com/3546878501193755/channel/collectiondetail?sid=9511087" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【全748集】目前B站最全最细的AI Agent智能体零基础全套教程，2026最新版，全程干货！七天就能从小白到大神！少走99%的弯路！学完即就业，带你玩转AI（B站合集·98集）（bilibili · 大模型Agent开发 · AI 大模型）：[推荐] 标题写 748 集、实际 96 节，但路线是完整的：Agent 四大模块与选型 → Function call 原理与函数描述模板/参数约束 → RAG 全链路（向量库、表设计、问答交互）→ LangChain 1.2（中间件做历史修剪、上下文摘要、敏感信息脱敏、Human-in-the-loop，含流式与多模式工具调用）→ LangGraph 状态图与持久… <a href="https://www.bilibili.com/video/BV1S4CBznE9C" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="402087da99c90c2ea5e96a3bf7a0083afe62c0b7" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,生成式AI,豆包,通义千问,Kimi,ChatGPT" data-title="【全748集】目前B站最全最细的AI Agent智能体零基础全套教程，2026最新版，全程干货！七天就能从小白到大神！少走99%的弯路！学完即就业，带你玩转AI（B站合集·98集）" data-url="https://www.bilibili.com/video/BV1S4CBznE9C" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<p><strong>重要内容</strong></p>
+<h3>OpenHarmony 7.0源码走读（B站合集·53集）</h3>
+<p>bilibili · 苗俊祥 · 嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/24688493/channel/collectiondetail?sid=9702197" rel="noopener noreferrer">https://space.bilibili.com/24688493/channel/collectiondetail?sid=9702197</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：面对 OpenHarmony 7.0 release 上百个仓库的源码，怎么先建立一套坐标系，让自己能在几分钟内判断某个功能该在哪一层、哪个仓、哪个编译目标里动手。</p>
+<p><strong>关键方法 / 结论</strong>：用三个坐标锁定位置：一是分层（内核/系统服务/框架/应用），二是系统类型（mini/small/standard，回答同一份代码怎么同时喂 MCU 和手机），三是子系统→部件→模块→编译目标一路收窄到文件；读代码前先把版本对齐到 7.0-release 分支和具体产品配置（vendor/product 下的 config.json 与 device 板级目录），再谈代码。构建侧记四段接力：preloader 收各仓 bundle.json 按产品筛出部件路径 → GN 生成 build.ninja 施工图 → Ninja 按图编译 → 打包镜像，构建慢先定位是哪一段慢而不是盲目清缓存。产物侧按五个角色分清 out 目录：obj 是零件（镜像源码路径，删了等于重编）、leaves 是成品、packages 是装箱单、gen 是构建期生成的头文件与接口桩、ninja_deps/ninja_log 是增量记忆。改代码前先分类（配置/接口/实现，影响面差一个数量级），再按「这个值有几个权威来源、谁读谁写、恢复出厂或重启会不会变」三个问题找权威层。</p>
+<p><strong>为什么推荐</strong>：这是少见的把「分层架构 + GN/Ninja 构建系统 + 产物结构 + 改动定位原则」串成一条链的嵌入式 Linux 长课，正好补教材和普通 Linux 课里没有的系统级视角：HDF 驱动框架分 host/device/driver 三层、KAL 把 LiteOS/RTOS/Linux 三套内核算一套接口、子系统与部件通过 bundle.json 与产品配置裁剪，都是国产发行版设备开发绕不开的概念。前五集（开篇、仓库全景、GN 与 Ninja、产物解剖、改代码第一原则）就能独立拿走一套排查方法。</p>
+<p><strong>适用场景</strong>：有 Linux 与 C/C++ 基础、准备做 OpenHarmony/鸿蒙设备或驱动开发时，按前五集顺序打底，再按需挑显示（渲染/合成/Vsync）、HDF、板卡设备树、启动链、烧录救砖、hdc 调试等专题；做 ROM 裁剪与镜像体积问题前先看产品配置与部件裁剪那两集。</p>
+<div class="item-fb" data-item-id="d8277d22d9b210fc8693f816125c7662f218bcf4" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="文件系统,权限,I2C,SPI,设备树,MCU" data-title="OpenHarmony 7.0源码走读（B站合集·53集）" data-url="https://space.bilibili.com/24688493/channel/collectiondetail?sid=9702197" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>上班日常记录（B站合集·45集）（bilibili · DIY机器人工房 · 嵌入式 Linux）：[一般相关] 45 集应届生上班日常 vlog，字幕正文基本是背景音乐歌词与情绪独白，没有可用的嵌入式技术内容，属标签关键词误命中，可整条跳过。 <a href="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="aa785a9fc0b9d111a73f4ea83d7d467b96d268b8" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="单片机" data-title="上班日常记录（B站合集·45集）" data-url="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>不是，为啥单片机上为什么不能跑linux啊（B站合集·3集）（bilibili · 社畜的嵌入式日记 · 嵌入式 Linux）：[推荐] 用 Cortex-A/R/M 的分工和 MMU 讲清「单片机上为什么跑不了 Linux」：M 核没有 MMU，裸机里程序打印的虚拟地址会被直接送到总线上当物理地址用，而 Linux 的多进程隔离依赖 MMU 做地址映射与越权检查；全 3 集里只有第 1 集是内容，后两集是学习包引流。 <a href="https://www.bilibili.com/video/BV1ZLkoz2E7i" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="197267b4beee03b6aad10c7b03e737a967335d47" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,权限,C语言,MCU,单片机" data-title="不是，为啥单片机上为什么不能跑linux啊（B站合集·3集）" data-url="https://www.bilibili.com/video/BV1ZLkoz2E7i" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【Linux运维】Linux命令+Shell+Ansible+MySQL+Nginx+Httpd+Docker+Zabbix技术串讲（B站合集·38集）（bilibili · Linux运维教程 · 嵌入式 Linux）：[可略读] 38 集「Linux 运维技术串讲」：第 1 集是就业班/精英班的课程大纲与卖点，之后是一天一个命令的基础演示（cat/cd/cp/df/find/ssh/top 等）、几集 Shell 实战（一键初始化、双副本备份、恶意 IP 检测）和 8 集 Ansible；标题里的 Nginx/Docker/Zabbix/K8s 在收录分集里只到 MySQL 开篇，属… <a href="https://www.bilibili.com/video/BV1EpCczbETh" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="95733d1e8621f63e0fdff47389711a0647100d2b" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="Linux基础,Linux命令,文件系统,权限" data-title="【Linux运维】Linux命令+Shell+Ansible+MySQL+Nginx+Httpd+Docker+Zabbix技术串讲（B站合集·38集）" data-url="https://www.bilibili.com/video/BV1EpCczbETh" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>Linux 命令行实战篇（B站合集·2集）（bilibili · 你好Linux · 嵌入式 Linux）：[推荐] 两集把命令行讲成可套用的语法：命令+选项+参数（动词+副词+宾语）、PATH 按目录顺序找命令所以会 command not found、Tab 补全与 Ctrl-R/C/L 三个救命键；权限部分用「三盏灯」记住 rwx 与 755/644，分清 sudo（借一条命令的权）和 su（切身份），并明确反对网上让你无脑 chmod 777 的做法。 <a href="https://space.bilibili.com/486976508/channel/collectiondetail?sid=9723755" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="74d10279607f7f808bf93798c3d6effb4fde2520" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="Linux命令,权限" data-title="Linux 命令行实战篇（B站合集·2集）" data-url="https://space.bilibili.com/486976508/channel/collectiondetail?sid=9723755" data-report-date="2026-12-09">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

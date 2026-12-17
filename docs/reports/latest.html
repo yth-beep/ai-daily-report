@@ -1,111 +1,141 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-latest-report="2026-12-16" data-latest-hash="39f8cf260c79859e">
+<html lang="zh-CN" data-latest-report="2026-12-17" data-latest-hash="8928d71d24af2090">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-kind" content="normal">
-<title>2026-12-16 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<title>2026-12-17 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
 <link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
 <script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
 <script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
 <script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
-<meta name="report-latest-date" content="2026-12-16">
+<meta name="report-latest-date" content="2026-12-17">
 <meta name="report-latest-stable" content="true">
 </head>
 <body>
 <div class="wrap">
-  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-16 日报 · 每日 22:00 自动更新</div>
+  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-17 日报 · 每日 22:00 自动更新</div>
   <header class="site-header">
     <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
-    <span class="date-badge">2026-12-16</span>
+    <span class="date-badge">2026-12-17</span>
   </header>
 
   <main class="report">
-<h1>2026-12-16 信息日报</h1>
+<h1>2026-12-17 信息日报</h1>
 <blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
 <blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
-<blockquote>采集 14 条。</blockquote>
+<blockquote>采集 19 条。</blockquote>
 <h2>AI 大模型</h2>
 <p><strong>重要内容</strong></p>
-<h3>JEPA（B站合集·1集）</h3>
-<p>bilibili · 算法显影 · AI 大模型</p>
-<p>视频链接：<a href="https://space.bilibili.com/184613735/channel/collectiondetail?sid=9815217" rel="noopener noreferrer">https://space.bilibili.com/184613735/channel/collectiondetail?sid=9815217</a></p>
+<h3>AI原来如此（B站合集·27集）</h3>
+<p>bilibili · Manta_Ai · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/3706953943485109/channel/collectiondetail?sid=9782849" rel="noopener noreferrer">https://space.bilibili.com/3706953943485109/channel/collectiondetail?sid=9782849</a></p>
 <p><strong>推荐等级</strong>：强烈推荐</p>
-<p><strong>核心问题</strong>：大模型只靠自回归预测下一个词训练，表示学习质量受限；能否像视觉 JEPA 一样在嵌入空间做预测，同时不牺牲生成能力？</p>
-<p><strong>关键方法 / 结论</strong>：解读 LLM-JEPA 论文：把同一段知识的文本与代码视为两种视图，拼进同一上下文并用自定义分块因果掩码隔离（视图内保持因果自回归、视图间互不关注，防止信息泄露），用文本视图嵌入预测代码视图嵌入；总损失=自回归交叉熵+加权的 JEPA 损失，距离用余弦最优（L2 明显变差），预测器直接复用 LLM 自身权重并用特殊 token 取特征，不新增预测网络；代价是两次前向传播，用随机丢弃 JEPA 损失在算力与精度间折中。论文报告 Llama-3.2-1B 在 NL-RX-SYNTH 微调 57.29%→71.46%、预训练 54.38%→60.59%，NQ-Open/GSM8K 亦有显著提升且不损生成。</p>
-<p><strong>为什么推荐</strong>：AI 大模型训练侧的少见前沿速览：一篇论文把&#x27;表示质量 vs 生成能力&#x27;的老矛盾讲清，把掩码设计、共享预测器、损失加权、训练开销逐项拆到能被复述的程度，适合关注预训练目标与微调方向的读者。</p>
-<p><strong>适用场景</strong>：已学完 Transformer 与自回归损失、准备读训练方向论文或做微调实验时作为切入点；它依赖文本-代码天然双视图数据，通用纯文本任务需自行构造视图，复现前先估两次前向的开销。</p>
-<div class="item-fb" data-item-id="8a624d263c019f5052282693b1459a9975523a17" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,模型训练,上下文窗口,Token" data-title="JEPA（B站合集·1集）" data-url="https://space.bilibili.com/184613735/channel/collectiondetail?sid=9815217" data-report-date="2026-12-16">
+<p><strong>核心问题</strong>：同一个模型换一套 harness 为什么 token 账单能差一半？Agent 的记忆、缓存、Skill、评测和订阅到底怎么选才既省钱又不掉质量？</p>
+<p><strong>关键方法 / 结论</strong>：27 集短讲逐条拆机制并给实测数字：MiniMax M4 技术报告把同模型放进 8 个编程 harness 跑同一批任务，得分接近但 token 消耗相差 57%，省钱靠四招——tool search 按需加载工具说明（接入 100+ MCP 工具光说明就占 4 万 token，改为先给目录，输入 token 降约 46%）、窗口冻结（前文不动、新工具与规则只追加到末尾，靠前缀缓存复用）、PTC 程序化工具调用（模型写小段程序批量读筛，编码与办公测试省 20%–40% token 但成绩有波动）、常驻协调器分派子 agent（省人不省 token）。DeepSeek 线上两小时数据：首 token 277ms 且 97.2% 输入命中缓存，KV 缓存放共享 SSD 可跨机器复用、给 agent 任务保留三天。另有 Agent 双层记忆（按天工作日志 + 全局长期记忆，写入与读取都要闭环）、KV 缓存只省输入且要固定内容在前变化在后、Skill 与 memory（记事实）/system prompt（全局底色）的分工、benchmark 三种考法与 ELO 前几名只差 20–40 分（胜率 53%–56%）、7 家编程套餐按「会员价对同量 API 价」的倍数对比。</p>
+<p><strong>为什么推荐</strong>：AI 大模型侧少有的高密度短讲合集，27 集全部有字幕：把 harness、KV/前缀缓存、Agent 记忆、Skill、评测与订阅六条线串成一套成本与质量直觉，每个论断都带可核对的数字（46%、57%、97.2%、277ms、ELO 差值），比只看模型单价更能解释真实账单。</p>
+<p><strong>适用场景</strong>：自己写 Agent 或维护 RAG 服务、开始盯 token 账单时看；设计工具加载与 prompt 缓存布局、给团队选编程套餐前对照。建议先看第 1、2、10 集（harness 四招、DeepSeek 缓存、KV 缓存），再按需跳记忆、Skill、Benchmark 与套餐横评。</p>
+<div class="item-fb" data-item-id="7d2ad006d9d1e4648872081291870356b8b9ce10" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,DeepSeek,豆包,Kimi,ChatGPT" data-title="AI原来如此（B站合集·27集）" data-url="https://space.bilibili.com/3706953943485109/channel/collectiondetail?sid=9782849" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div>
-<h3>【吴恩达中文配音】2027年公认最好的【Agent智能体】教程！大模型入门到进阶，一套全解决！存下吧！比刷剧爽！AI大模型|LLM|Agentic AI（B站合集·54集）</h3>
-<p>bilibili · 吴恩达AndrewNg · AI 大模型</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV1ehmUzAEUX" rel="noopener noreferrer">https://www.bilibili.com/video/BV1ehmUzAEUX</a></p>
+<h3>【2027】AI 安全与 AI 红队系列课｜从入门到实战（B站合集·7集）</h3>
+<p>bilibili · OxoAI安全 · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/452583051/channel/collectiondetail?sid=9799422" rel="noopener noreferrer">https://space.bilibili.com/452583051/channel/collectiondetail?sid=9799422</a></p>
 <p><strong>推荐等级</strong>：强烈推荐</p>
-<p><strong>核心问题</strong>：想系统入门 Agent 智能体（不只会写 prompt），从设计模式到评估、规划与多智能体的完整工程方法是什么？</p>
-<p><strong>关键方法 / 结论</strong>：合集前 31 集为吴恩达 Agentic AI 课程中文配音，主线四条：①四种设计模式——反思（先出初稿再自评改写，有外部反馈时提升更大）、工具调用（LLM 只输出调用请求，由你的代码真正执行并回填结果）、规划（LLM 生成计划，或用代码执行来规划）、多智能体协作（线性分工等通信模式）；②评估先行——四种评估方式按成本选择、组件级评估、错误分析定优先级、“先保输出质量再优化延迟与成本”；③工具链——AISuite 接工具、代码执行让模型自己写脚本、MCP 让工具即插即用；④开发流程是构建—分析双循环。后 23 集（Transformer 详解、AI 建网页、Study with Me）无字幕，仅目录可见。</p>
-<p><strong>为什么推荐</strong>：AI 大模型领域最缺的不是提示词技巧而是把 Agent 工作流做稳、可评估的工程习惯；这门课用统一语言把设计模式、评估闭环、成本延迟优化串成一条线，且是 Andrew Ng 原课搬运，适合当 Agent 入门主干课。</p>
-<p><strong>适用场景</strong>：做课程项目/毕设里的 Agent 小应用或准备 Agent 方向求职时：先看 1–13 集搭起反思与评估习惯，再按 14–25 集学工具调用与错误分析，最后用 26–31 集学规划与多智能体；32–54 集无字幕不要按标题当已学。</p>
-<div class="item-fb" data-item-id="d802800e9f477e4494450e66766bf646eb3e7506" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,LLM,OpenAI,智能体,多模态,提示词,RAG" data-title="【吴恩达中文配音】2027年公认最好的【Agent智能体】教程！大模型入门到进阶，一套全解决！存下吧！比刷剧爽！AI大模型|LLM|Agentic AI（B站合集·54集）" data-url="https://www.bilibili.com/video/BV1ehmUzAEUX" data-report-date="2026-12-16">
+<p><strong>核心问题</strong>：大模型应用上线前到底该查哪些地方、怎样证明发现的是漏洞而不是碰巧，以及怎么把结果写成开发团队能拿去修的红队报告？</p>
+<p><strong>关键方法 / 结论</strong>：系列课第一章 7 集打基础：1.1 用「同事小周问小林奖金」说明功能正确≠权限正确，并用四条虚构记录演示检索层漏权限检查（把金额 12800 改 7300 屏幕同步变化即可对上来源），附概率账——单次命中率 1/10 的问题测 10 次仍有约 35% 漏检；1.3 画攻击面与信任边界，演示编辑存的草稿被按时间取最新送进上下文导致模型答错，修法是取数时按「已生效版本」过滤、零结果就停不调模型；1.4 读 MITRE ATLAS 威胁矩阵，区分战术与技术（推理接口访问 ≠ 完整模型访问）；1.5 NVIDIA AI 攻击链五阶段（侦查—投毒—劫持—持久化—影响），指出常见「持久化」来自知识库缓存的网页副本而非模型参数被改；1.6 逐项拆 OWASP LLM Top 10 2026（提示词注入、敏感信息泄露、过度代理按工具/权限/自主权三层收紧、供应链按指纹与验签核对、数据投毒），并强调「已发送」类输出必须回服务端投递记录核实。</p>
+<p><strong>为什么推荐</strong>：AI 大模型应用安全方向罕见地把提示词注入、RAG 权限、多智能体工具权限、过度代理讲成可复现的小实验，再挂上 ATLAS 与 OWASP 两套可查框架；对企业知识库与带工具的 Agent 上线前建立风险清单很直接。</p>
+<p><strong>适用场景</strong>：在做 RAG 知识库、企业助手或会调用工具的 Agent、准备上线验收时看：先照第一章画攻击面与权限边界，再等后续章节的注入与向量库安全。目前只发布到第一章（全课八章），后续内容需留意更新。</p>
+<div class="item-fb" data-item-id="92d20fb752ea392d071ada9dcc7f09204e13bdde" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,LLM,生成式AI,智能体,提示词,RAG,向量数据库" data-title="【2027】AI 安全与 AI 红队系列课｜从入门到实战（B站合集·7集）" data-url="https://space.bilibili.com/452583051/channel/collectiondetail?sid=9799422" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div>
-<h3>MCP Agent开发教程：MCP上下文协议+Agent编排+A2A互联+WorkFlow多智能体系统架构实战！（AI大模型/码士集团））（B站合集·52集）</h3>
-<p>bilibili · 牛码Coding · AI 大模型</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV1EsmUzTEpU" rel="noopener noreferrer">https://www.bilibili.com/video/BV1EsmUzTEpU</a></p>
+<h3>27B 大模型压进 6 GB，它到底丢了什么</h3>
+<p>bilibili · 喜欢历史的程序君 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV17emRzsEzZ" rel="noopener noreferrer">https://www.bilibili.com/video/BV17emRzsEzZ</a></p>
 <p><strong>推荐等级</strong>：强烈推荐</p>
-<p><strong>核心问题</strong>：想把 MCP 协议真正用起来并支撑 Agent 面试：从 Function Calling 到 MCP 服务开发、鉴权拦截，再到 Agent 设计题该怎么成体系掌握？</p>
-<p><strong>关键方法 / 结论</strong>：前半 01–26 集是 MCP 实操：从 Function Calling 讲到 MCP 三角色（Host/Client/Server）与 Tool/Resource/Prompt 三抽象、stdio 与 Streamable HTTP 两种传输怎么选，FastMCP 用 @mcp.tool() 建服务、管理资源，LangChain/LangGraph 用客户端接入，再用 OAuth2.0+JWT 做认证、用工具拦截器按用户注入 token/做权限校验（不污染工具业务逻辑），以及 Elicitation 与 HITL 的区别、出错与进度回调；后半 27–52 集是面试题精讲，Agent 侧重点为上下文工程四层（指令/任务状态/对话记忆/外部观察）、记忆压缩四法（滑动窗口、摘要、重要性过滤、结构化抽取）、长短记忆分层、任务拆分与多智能体协作；EP03/05/07/09/11/13 等就业卖课段落可跳过。</p>
-<p><strong>为什么推荐</strong>：当日最完整的 MCP 工程闭环材料之一：把协议概念（三抽象、双传输、认证）与落地代码（FastMCP、LangChain/LangGraph 接入、拦截器鉴权）放在同一条线上，再接 Agent 面试题，适合补齐&#x27;给大模型接外部工具&#x27;的动手能力。</p>
-<p><strong>适用场景</strong>：毕设或课程项目需要让大模型调用外部工具时：按 01→06→10→12→14→15→16→18 先跑通 Server+Client，再看 24–26 加认证与拦截器，最后用 44–52 自检能否讲清上下文与记忆设计；每集字幕只截到约 1809 字，代码细节以自己复现为准。</p>
-<div class="item-fb" data-item-id="a589dac15a128f8683d78e6236f1691e12ef498f" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="Linux命令,文件系统,权限,AI大模型,大模型,LLM,豆包,OpenAI" data-title="MCP Agent开发教程：MCP上下文协议+Agent编排+A2A互联+WorkFlow多智能体系统架构实战！（AI大模型/码士集团））（B站合集·52集）" data-url="https://www.bilibili.com/video/BV1EsmUzTEpU" data-report-date="2026-12-16">
+<p><strong>核心问题</strong>：27B 模型从 53.8GB 压到 6.16GB、官方六项成绩不降，权重里到底丢了什么、是不是在跑分上做了手脚？</p>
+<p><strong>关键方法 / 结论</strong>：把权重文件拆开与原版逐一对照：三值（-1/0/+1）量化，每 256 个权重共用一个缩放系数，5 个三值权重共 3^5=243 种挤进 1 字节几乎不浪费，平均每权重不到 1.7 位；文件里约九成权重是三值（占 5.13GB），首尾查表用 2/3 位存，约 1‰ 参数保持高精度负责归一化与记忆状态；推理时乘 +1 变加、-1 变减、0 直接跳过，32 条通道每条管 8 个权重刚好一组。针对「一个离群权重是均值 30 倍把同组都削平」，量化前先做 Hadamard 旋转（两两配对求差和、归一化，平方能量不变）把峰值压到约 4 倍，输入做同样旋转保持点积不变；抽查 24 个矩阵，非零权重符号几乎全一致，每组 256 个恰好 84 个（约 1/3）被置零，作者推测三值各占 1/3。视频内名称与数字为 ASR 转写（如「loyal 6GB」），需回模型卡核对。</p>
+<p><strong>为什么推荐</strong>：AI 大模型推理侧的硬核拆解：把 1.58-bit 三值量化从打包编码、分组缩放、离群值旋转到零比例检验讲成能自己复算的账，还示范了不轻信官方跑分、直接拆权重核对的方法。</p>
+<p><strong>适用场景</strong>：想搞懂 GGUF/AWQ 之外的低比特路线，或准备本地跑大模型、评估「压缩后到底损失什么」时看；视频仅 1209 字且中途截断（结尾对 1/3 零比例的推测未讲完），关键数字建议回模型卡与权重文件复核。</p>
+<div class="item-fb" data-item-id="9ff724a98dd82720d1d0ecf3c76ac33ca0683367" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型" data-title="27B 大模型压进 6 GB，它到底丢了什么" data-url="https://www.bilibili.com/video/BV17emRzsEzZ" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div>
 <p><strong>其他相关</strong></p>
-<ul><li>AI教程（B站合集·7集）（bilibili · 卡卡罗特AI_ · AI 大模型）：[可略读] 7 集杂烩教程：AGENTS.md/CLAUDE.md 规则文件怎么写（用 init 命令让 AI 生成、重点写容易犯错处、两文件共用一套）、Codex 1M 上下文、DeepSeek Harness 安装、Git 零基础、ChatGPT 注册、用 GPT-6.3 Astra 做视频、大模型为何基于概率；单集约 1800 字即截断，模型名与&#x27;99% 的人没设… <a href="https://space.bilibili.com/324543636/channel/collectiondetail?sid=8834771" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="aef44df8357b74fec471f95ed4d910276811fb0b" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,DeepSeek,豆包,Kimi,ChatGPT" data-title="AI教程（B站合集·7集）" data-url="https://space.bilibili.com/324543636/channel/collectiondetail?sid=8834771" data-report-date="2026-12-16">
+<ul><li>LangChain只会调模型？2027年流式输出怎么接进系统，工具调用与结构化输出一次讲透｜AI大模型码士集团（B站合集·42集）（bilibili · 码士集团-小婵 · AI 大模型）：[推荐] 42 集 LangChain 课全部有字幕（每集约 1800 字截断）：invoke/stream/batch/batch_as_completed 四种调用、Pydantic+with_structured_output 结构化输出（实测 DeepSeek 深度思考模式会报 thinking model doesn&#x27;t support 需关掉）、@tool… <a href="https://www.bilibili.com/video/BV1mhmQzfEMs" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="f8e48b2e7c924516c6b9346bf98f55e5e242ebcf" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,AIGC,豆包,OpenAI,Gemini" data-title="LangChain只会调模型？2027年流式输出怎么接进系统，工具调用与结构化输出一次讲透｜AI大模型码士集团（B站合集·42集）" data-url="https://www.bilibili.com/video/BV1mhmQzfEMs" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>【AI大模型面试宝典】2027最新高频200题含参考答案，覆盖LLM基础、RAG知识库、Agent智能体、模型微调与推理部署，程序员求职面试一次讲透（B站合集·72集）（bilibili · 图灵课堂Tuling · AI 大模型）：[推荐] 72 集大模型面试专题（图灵课堂彭宇）：Harness 驾驭工程分层、RAG 全链路优化与 12 大痛点、LLM as Judge 四层架构及位置/长度/自我偏见治理、MCP 五种部署架构、TurboQuant 3bit KV 压缩（省 83%、H100 注意力约 8 倍）、temperature=0 非确定性的 GPU 并行浮点根源与四招兜底，覆盖面广可当… <a href="https://www.bilibili.com/video/BV1GBmUztENB" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="28b68c66f461f5fa3a7733c50646f820b725873c" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,模型量化,模型部署,AI大模型,大模型,LLM,OpenAI" data-title="【AI大模型面试宝典】2027最新高频200题含参考答案，覆盖LLM基础、RAG知识库、Agent智能体、模型微调与推理部署，程序员求职面试一次讲透（B站合集·72集）" data-url="https://www.bilibili.com/video/BV1GBmUztENB" data-report-date="2026-12-16">
+</div></li><li>大模型 LLM 原理与前沿（B站合集·44集）（bilibili · AIDeepCoder · AI 大模型）：[推荐] 44 集搬运+中配合集（每集约 1800 字截断）：纯 PyTorch 从零构建 LLM 全流程（RoPE/RMSNorm/SwiGLU/GQA/KV 缓存/MoE/SFT/奖励模型/PPO 八部分）、Jev 决策模型四集（不输出 token、RLCD 校准置信度、自称快 20–200 倍便宜 40–400 倍）、Speed Always Wins 综述（线… <a href="https://space.bilibili.com/450707179/channel/collectiondetail?sid=6506815" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="42c86dc6a0e02162f7be541436292bdcb3cf1452" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,LLM,生成式AI,DeepSeek,ChatGPT,OpenAI,Gemini" data-title="大模型 LLM 原理与前沿（B站合集·44集）" data-url="https://space.bilibili.com/450707179/channel/collectiondetail?sid=6506815" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>【肥鱼打龙】deepseek爆打chatgpt（bilibili · 陆嘉静 · AI 大模型）：[一般相关] 标题写&#x27;deepseek 爆打 chatgpt&#x27;，实际 286 字字幕全是古风歌词，没有任何模型对比或技术信息，属 DeepSeek/ChatGPT 关键词误命中，保留原分组留档即可，不必点开。 <a href="https://www.bilibili.com/video/BV1qpmUzBEZk" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="663b53d03b3f9519e8423604b5b480a87b69e163" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,ChatGPT" data-title="【肥鱼打龙】deepseek爆打chatgpt" data-url="https://www.bilibili.com/video/BV1qpmUzBEZk" data-report-date="2026-12-16">
+</div></li><li>一个人的AI游戏工作室（B站合集·1集）（bilibili · 阿七夕夜 · AI 大模型）：[一般相关] B站 Toy 小游戏《猜拳大作战》试玩推广（1 集）：用 DeepSeek/Gemini 拟人角色做了 10 个猜拳对手，但作者自述上一拳结算完下一拳就已定、会记最近三次出拳，说明对手是脚本预测而非实时调模型；含领币与关注引导，无技术细节，属娱乐向。 <a href="https://space.bilibili.com/13127110/channel/collectiondetail?sid=9799803" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="96f80a90a64bbbb0dbd970e49fa8658b8e43535c" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Gemini" data-title="一个人的AI游戏工作室（B站合集·1集）" data-url="https://space.bilibili.com/13127110/channel/collectiondetail?sid=9799803" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>【2026全新】Transformer 听不懂？豆包工作 AI Agent 原理科普合集，10 期搞（B站合集·4集）（bilibili · AI搬砖工- · AI 大模型）：[可略读] 豆包工作 Agent 原理科普合集（标称 10 期，实际只收录 4 期）：输入→理解→生成三段流水线、Token 与四层提示词（背景/任务/要求/交付）、资料库提问要带对象同义词且分段 50–150 字、关键约束前置并有对照实验；但每期前段大篇幅是领免费套餐的促销话术，属产品软广科普。 <a href="https://space.bilibili.com/3747587173649924/channel/collectiondetail?sid=9708793" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="a4b903f1488cf1dce2d268f11b7f4dd6e27e0147" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,豆包,AI Agent,提示词,上下文窗口,Token,Transformer" data-title="【2026全新】Transformer 听不懂？豆包工作 AI Agent 原理科普合集，10 期搞（B站合集·4集）" data-url="https://space.bilibili.com/3747587173649924/channel/collectiondetail?sid=9708793" data-report-date="2026-12-16">
+</div></li><li>大A电话会｜深度拆解大模型测评体系与GPT6.3表现（bilibili · 等风到-大A消息面 · AI 大模型）：[可略读] 券商电话会录音前 1209 字：把 AA（九项测试汇总成 Intelligence Index）等五类测评口径、GPT6.3 Astra 与 MiniMax M4、DeepSeek 新版用 NVIDIA 与国产卡联合训练、开源推理框架等放一起讲，后段截断；模型名与数字均为 ASR 转写（米max m4/GPT6.3 ASTRO/国模配国芯），带投资视角，不构… <a href="https://www.bilibili.com/video/BV1RjmQzuELk" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="84c97252adc17fec3245a8d5ce77d49f08b15f2d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,多模态" data-title="大A电话会｜深度拆解大模型测评体系与GPT6.3表现" data-url="https://www.bilibili.com/video/BV1RjmQzuELk" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>WorkBuddy 智能体搭建系统课｜零基础从入门到实战，手把手搭建专属 AI Agent【配套素材】（B站合集·18集）（bilibili · AI教学圈 · AI 大模型）：[推荐] WorkBuddy 系统课 18 集/7 模块：认识与配置、任务发起、Claw 手机端远程控制、提示词精确化、文件批量处理（列目录/归档/改名/清洗）、skill 精选（office-suite、local-whisper、视频下载、web search、front design、skill scanner 风险扫描）、专家中心做汇报 PPT；适合新手上手… <a href="https://www.bilibili.com/video/BV1jxmUziE1n" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="b281c2f1c8238bb3742ed28a100dd0f23ac02e30" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,豆包,Kimi,智能体,AI Agent,提示词" data-title="WorkBuddy 智能体搭建系统课｜零基础从入门到实战，手把手搭建专属 AI Agent【配套素材】（B站合集·18集）" data-url="https://www.bilibili.com/video/BV1jxmUziE1n" data-report-date="2026-12-16">
+</div></li><li>MiniMax Code：号称省57% token，照源码复现接本地模型token反成2.6倍｜开源验货 075（bilibili · 锋奈徳 · AI 大模型）：[推荐] 把 MiniMax Code（0.8.5，号称同模型换 8 种外壳质量追平 Claude、省 57% 代码 token）照源码复现到本机千问，跑 10 道读代码题×2 种方式×3 遍共 60 次：逐个调工具 17.4 万 token、写程序调工具 45.2 万 token，反成 2.6 倍；轮数相近（101 vs 97），差在每轮重复带 1300+ toke… <a href="https://www.bilibili.com/video/BV17vmRz9Eg9" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="464561a73fe7889813f305429c8f5f4e30172d0d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,Token" data-title="MiniMax Code：号称省57% token，照源码复现接本地模型token反成2.6倍｜开源验货 075" data-url="https://www.bilibili.com/video/BV17vmRz9Eg9" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>AI 神器（B站合集·56集）（bilibili · 零度解说 · AI 大模型）：[可略读] 零度解说 56 集 AI 神器合集，仅 3 集有字幕（Holo 3.1 本地 Computer Use Agent、本地实时语音 S2S、美团 LongCat-2.0 架构拆解），其余 53 集无字幕且标题多为&#x27;越狱/免费/最强&#x27;式模型发布喊话；模型名、参数与时间均为口播需核对，按 AI 资讯流可略读，不作模型选型依据。 <a href="https://space.bilibili.com/625267185/channel/collectiondetail?sid=6368575" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="f2f81476dd6ddc1f8c99fe2be78799a64f05ef01" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,Kimi,OpenAI,Claude,Gemini,智能体,AI Agent" data-title="AI 神器（B站合集·56集）" data-url="https://space.bilibili.com/625267185/channel/collectiondetail?sid=6368575" data-report-date="2026-12-16">
+</div></li><li>【全100集】目前B站最全最细的AI Agent智能体搭建课程，从入门到实战！手把手教你快速打造自己的专属智能体，一次性搞懂AI大模型智能体开发，学完即可就业！（B站合集·100集）（bilibili · agi大模型课程 · AI 大模型）：[推荐] 100 集 Agent 课（采集覆盖 1–66 集，约 11.5 万字，每集截断）：入门认知→ReAct→多 Agent 协作→Prompt 工程（少样本/CoT/思维树/Text2SQL）→LangChain V1.2→RAG→LangGraph→AI 搜索实战→agentscope 2.0；目录完整但字幕止于第 66 集（LangGraph State… <a href="https://www.bilibili.com/video/BV1RpmdzDELa" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="d6ee3a8a4f41fcfecedaf8e9ad1e696aee69e74a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,豆包,通义千问,ChatGPT,OpenAI" data-title="【全100集】目前B站最全最细的AI Agent智能体搭建课程，从入门到实战！手把手教你快速打造自己的专属智能体，一次性搞懂AI大模型智能体开发，学完即可就业！（B站合集·100集）" data-url="https://www.bilibili.com/video/BV1RpmdzDELa" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>十分钟讲清Token是什么？Token怎么生成的？大模型怎么完成推理的？（bilibili · 小鹅花的AI产品笔记 · AI 大模型）：[可略读] 面向非技术读者的 Token 科普，字幕 1209 字截断：Token 是切分后的最小单元、不是一字一 token，不同模型词表切法不同故 500 字常写多写少；推理五步（切分→转向量→Transformer 多层→预测下一 token→循环）只讲到自注意力开头，后半未收录。 <a href="https://www.bilibili.com/video/BV115mDzQEjv" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="41a8e08e41ba777fbade21ad0c01f62ba10efb24" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,Token,Transformer" data-title="十分钟讲清Token是什么？Token怎么生成的？大模型怎么完成推理的？" data-url="https://www.bilibili.com/video/BV115mDzQEjv" data-report-date="2026-12-16">
+</div></li><li>基于Agent核心+实践的8个AI智能体实战项目（练完就能写到简历里啦，充实大模型项目经验~）（B站合集·96集）（bilibili · Arxiv论文 · AI 大模型）：[推荐] 96 集 Agent 实战课（79 集有字幕，约 11.6 万字）：swagger 搭 LLM 调试环境、temperature/top_p 与 PromptPilot 提示词评测、稠密 vs 稀疏向量/切片/索引/ReRank 调优、把接口 16s 拆成 RAG 0.9s+模型 10s 的 7 集推理优化、KV 缓存 vs 前缀缓存（会话内 vs 跨请求持… <a href="https://www.bilibili.com/video/BV17ZmdzZEJ5" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="35766a8ea14111aeaaa0490890cdf7fad8e9283a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,AIGC,豆包,OpenAI,Claude,Gemini,智能体" data-title="基于Agent核心+实践的8个AI智能体实战项目（练完就能写到简历里啦，充实大模型项目经验~）（B站合集·96集）" data-url="https://www.bilibili.com/video/BV17ZmdzZEJ5" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>最新版 DeepSeek V4.1 Flash 1214 哪里买最划算？10家订阅差价超10倍，还有3处免费尝鲜（bilibili · 模真真丨AI订阅小助手 · AI 大模型）：[可略读] 12-16 各平台上线 DeepSeek V4.1 Flash 1214 的订阅比价，1209 字截断：提到官方 API 价格与旧版一致、阿里百炼 token plan（79/39 元档）、商汤小浣熊 29.9 元、TRAE light（45 元）等闲时半价/缓存折扣折算；金额与倍率均为口播 ASR 转写疑有失真，属消费导购不作购买依据。 <a href="https://www.bilibili.com/video/BV1pjmDznECg" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="0ad3b310f18ed3ed9b34c85df698ffdb2610f5c9" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Token" data-title="最新版 DeepSeek V4.1 Flash 1214 哪里买最划算？10家订阅差价超10倍，还有3处免费尝鲜" data-url="https://www.bilibili.com/video/BV1pjmDznECg" data-report-date="2026-12-16">
+</div></li><li>【2027最新部署】DeepSeek+RAGFlow最强个人知识库搭建教程，30分钟搞定纯本地化部署，小白也能轻松上手！大模型|LLM|大模型部署（bilibili · Agent产品 · AI 大模型）：[可略读] 纯本地部署 DeepSeek+RAGFlow 教程的开场 1209 字，只讲到本地部署的免费/隐私/无网络依赖等理由与 671B 满血 vs 蒸馏模型（1.5B–70B）概念，正文在讲蒸馏处截断，无实际部署步骤，典型课程引流标题，要操作得另找完整教程。 <a href="https://www.bilibili.com/video/BV15KmozpEB2" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="2b5b9af103ed12faba0bcc932e4184e869cf2104" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="模型部署,大模型,LLM,DeepSeek,推理模型,Token" data-title="【2027最新部署】DeepSeek+RAGFlow最强个人知识库搭建教程，30分钟搞定纯本地化部署，小白也能轻松上手！大模型|LLM|大模型部署" data-url="https://www.bilibili.com/video/BV15KmozpEB2" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>Al前沿晚报（B站合集·36集）（bilibili · Al早知道 · AI 大模型）：[可略读] 36 期 AI 晚报流水合集（2026-11-06 至 12-17，缺第 15 集，每期约 1800 字截断）：最新一期含 Gemini Helium 疑似现身、DeepSeek Harness 0.3.0 RC3 默认自动电脑操作插件、传 Kimi K3.2 内测完成、MiniMax 悄悄重置额度、腾讯混元 Image 3.5 每张 0.032 美元；多为… <a href="https://space.bilibili.com/3546878501193755/channel/collectiondetail?sid=9511087" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="9ec9ae6115fab4aac36f5f1db701f338ec59ddd0" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="Linux命令,权限,大模型,DeepSeek,豆包,通义千问,Kimi,ChatGPT" data-title="Al前沿晚报（B站合集·36集）" data-url="https://space.bilibili.com/3546878501193755/channel/collectiondetail?sid=9511087" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>Obsidian+DeepSeek Harness从零搭建个人AI知识库！让AI自动整理并关联笔记，一口气讲透资料分层、索引优化和跨知识库检索！（附全套提示词）（B站合集·5集）（bilibili · 赋范课堂 · AI 大模型）：[可略读] 5 集 Obsidian+DeepSeek Harness 搭 LLM Wiki 知识库（8108 字，每集截断）：沿用 Karpathy 的 LLM Wiki 方法把原始资料与 AI 整理页分开、作者自述 400+ 篇文档、按资料分层—索引标签—跨库检索组织并用提示词管读写规则；但前两集大半是讲师履历、扣 1/2/3 互动与领提示词课件引导，实操细节被截断… <a href="https://www.bilibili.com/video/BV1pmmdzvEkg" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="ab9a3b97c47222d50bc1dbd5a9ce8489c1a33494" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,LLM,DeepSeek,智能体,AI Agent,提示词,Token" data-title="Obsidian+DeepSeek Harness从零搭建个人AI知识库！让AI自动整理并关联笔记，一口气讲透资料分层、索引优化和跨知识库检索！（附全套提示词）（B站合集·5集）" data-url="https://www.bilibili.com/video/BV1pmmdzvEkg" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>RAG 检索老不准？查询改写、混合检索与重排不知道怎么配？本教程带你零基础入门RAG｜RAG｜向量检索｜召回优化｜AI大模型｜码士集团（B站合集·32集）（bilibili · 餃秄爱学习 · AI 大模型）：[推荐] 32 集 RAG 课（仅 16/32 集有字幕：3、4、5、8、10、13、15–17、19、21–23、25、27、30）：Embedding 微调全流程（正负例构造、LoRA 配置、loss 与相似度、轮次/学习率判稳、合并 LoRA 导出 GGUF）、RAGFlow 基于 VMware+CentOS7+Docker 部署、FastMCP 写 stdio… <a href="https://www.bilibili.com/video/BV1pYmfzrEGv" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="41da8419ca78fee9f4f49af30d22592803a8496c" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,AI Agent,模型微调,提示词,RAG,向量数据库" data-title="RAG 检索老不准？查询改写、混合检索与重排不知道怎么配？本教程带你零基础入门RAG｜RAG｜向量检索｜召回优化｜AI大模型｜码士集团（B站合集·32集）" data-url="https://www.bilibili.com/video/BV1pYmfzrEGv" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>有生之年系列（B站合集·5集）（bilibili · DeepWhite深白色 · AI 大模型）：[一般相关] 5 集 UP 原创 AI 短片与小剧场合集（《失控法则》EP01、《上错车，遇见你》两集、AI 科幻短片《莫比乌斯回传》、AI 春晚参演单品）：全是剧情与玩梗文本（Claude 被锁院门、大肥鱼拉豆包闯关），无模型或工程信息，因标题含 Claude/豆包/DeepSeek 被关键词命中，保留原 AI 大模型分组。 <a href="https://space.bilibili.com/870061/channel/collectiondetail?sid=8746532" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="3a1fd61720ddf8c378f262d652ea33f5946c1dc7" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,豆包,Claude,Token" data-title="有生之年系列（B站合集·5集）" data-url="https://space.bilibili.com/870061/channel/collectiondetail?sid=8746532" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>硬核热点解读（带问题带回看验证）（B站合集·26集）（bilibili · 万化定基YY · AI 大模型）：[推荐] 26 集财经/产业热点解读（全有字幕、每集约 1800 字截断），AI 相关的几集最值钱：Anthropic 招股书拆解（半年 807 亿美元亏损里 724 亿来自估值上升的会计亏损，经营亏损 6.93 亿）、8000 亿美元买不来一个插座（数据中心卡在电力与州级审批）、AI 表外融资、昇腾单卡 17.6 美元/小时、DeepSeek 上市估值 1.67 万… <a href="https://space.bilibili.com/1654166848/channel/collectiondetail?sid=9514831" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e80d4dfb9a5da8f17ef329cfec68a996fc11b16d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,生成式AI,DeepSeek,Kimi,OpenAI,智能体,多模态,模型训练" data-title="硬核热点解读（带问题带回看验证）（B站合集·26集）" data-url="https://space.bilibili.com/1654166848/channel/collectiondetail?sid=9514831" data-report-date="2026-12-17">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>2026年底AI订阅怎么选？Claude/Gemini/GPT/Grok/DeepSeek无广自费排行（bilibili · 老陈爱刷机 · AI 大模型）：[可略读] 个人自费订阅横评前 1209 字：自称同时持有 Claude/Gemini/GPT/Grok，结论是 Claude 额度最宽、Gemini AI Pro 附赠权益多（Antigravity 独立额度池等），建议别买年费、按模型更迭逐月选；属主观体感无价格表数字，后半截断，模型名 ASR 失真（露娜/珍奶/6.2 so），只当个人经验。 <a href="https://www.bilibili.com/video/BV1rRmZzBE2J" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="0814deded3ad821be50c5f59cae6a9ef89eb7a74" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Claude,Gemini,提示词" data-title="2026年底AI订阅怎么选？Claude/Gemini/GPT/Grok/DeepSeek无广自费排行" data-url="https://www.bilibili.com/video/BV1rRmZzBE2J" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
@@ -113,17 +143,12 @@
 </div></li></ul>
 <h2>嵌入式 Linux</h2>
 <p><strong>其他相关</strong></p>
-<ul><li>拜托三连了！这绝对是全B站最用心（没有之一）的Linux命令学习教程，耗时千余小时开发！（B站合集·21集）（bilibili · 百哥说IT · 嵌入式 Linux）：[推荐] 21 集 Linux 基础命令速查：cat/cd/cp/df/find/free/grep/ip/less/ls/mkdir/mv/ping/rm/scp/ssh/tail/tar/top/uname 一集一个命令，讲了 cat -n/-b 等常用参数，字幕完整（约 2.4 万字）；第 21 集转为运维架构师学习路线导流，内容偏零基础，可当命令工具卡而非系统… <a href="https://www.bilibili.com/video/BV1bBUTzgEAt" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="fbc7f4926ef275f41b47f53b8e40fa95d0cd5ea5" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="Linux基础,Linux命令,文件系统,权限" data-title="拜托三连了！这绝对是全B站最用心（没有之一）的Linux命令学习教程，耗时千余小时开发！（B站合集·21集）" data-url="https://www.bilibili.com/video/BV1bBUTzgEAt" data-report-date="2026-12-16">
+<ul><li>上班日常记录（B站合集·51集）（bilibili · DIY机器人工房 · 嵌入式 Linux）：[一般相关] 26 届应届生深圳上班日记 vlog 合集（51 集，标题挂嵌入式/单片机/Linux 标签）：4789 字字幕绝大多数是歌词、口播碎片与情绪文案，仅第 58 集机器鸭表情动作演示、第 49 集烧录标签等个别分集见到项目痕迹，无技术主线，属关键词误命中，保留原嵌入式分组。 <a href="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="bc5c45b0497b142a9b206ae2054da6cd46c60616" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="单片机" data-title="上班日常记录（B站合集·51集）" data-url="https://space.bilibili.com/3494354003954471/channel/collectiondetail?sid=9497766" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>单片机开发、硬件、LINUX应用、嵌入式全栈工程师都是干嘛的（B站合集·3集）（bilibili · 社畜的嵌入式日记 · 嵌入式 Linux）：[一般相关] 3 集嵌入式岗位科普实为招生口播：对比单片机开发、硬件、Linux 应用、嵌入式全栈四岗的职责与自称薪资（入行 8~25K、跳槽溢价 50% 等），仅第 1 集有 994 字字幕，第 2、3 集无字幕且标题就是领学习包，薪资口径不可当行情依据。 <a href="https://www.bilibili.com/video/BV1XgmmzoEWC" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e6bfb408366d574ea35bbb2def50d8a66bf918b7" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="Linux驱动,单片机,RTOS" data-title="单片机开发、硬件、LINUX应用、嵌入式全栈工程师都是干嘛的（B站合集·3集）" data-url="https://www.bilibili.com/video/BV1XgmmzoEWC" data-report-date="2026-12-16">
-  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
-  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
-  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
-  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>【Linux核弹级漏洞】CVE-2026-143204，一条命令让普通用户喜提 root管理员权限（bilibili · 把爱留在618 · 嵌入式 Linux）：[可略读] 1209 字截断短视频演示所谓 Linux 本地提权：下载 PoC、gcc -O2 编译运行后 id 变 root，但编号写作 CVE-2026-143204 格式可疑（CVE 编号不应有 6 位尾号）、字幕 ASR 失真、结尾导流加微信，只作安全话题认知，别照做也别信具体编号。 <a href="https://www.bilibili.com/video/BV1PQmUzUECo" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e9be130a44a771de37a288040c8ee15f4346e236" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="权限,GCC" data-title="【Linux核弹级漏洞】CVE-2026-143204，一条命令让普通用户喜提 root管理员权限" data-url="https://www.bilibili.com/video/BV1PQmUzUECo" data-report-date="2026-12-16">
+</div></li><li>火蜂IT服务日常（B站合集·10集）（bilibili · 火蜂科技 · 嵌入式 Linux）：[推荐] 10 集 IT 运维排障实录：交换机环路定位、监控镜头毫米数与视距、Docker 数据卷防删、多 WAN 策略路由、Access/Trunk 与链路聚合两端要对齐、端口映射三段排查（公网 IP—防火墙—0.0.0.0 监听）、Docker bridge/host/none 与自定义网络、SSH 四层排查、permission denied 的属主/属组/rw… <a href="https://space.bilibili.com/88400392/channel/collectiondetail?sid=9666141" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="10c4363a20c29cc0ce06d9d8b026f9690213d4ff" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="权限" data-title="火蜂IT服务日常（B站合集·10集）" data-url="https://space.bilibili.com/88400392/channel/collectiondetail?sid=9666141" data-report-date="2026-12-17">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>

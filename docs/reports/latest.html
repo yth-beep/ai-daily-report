@@ -1,67 +1,58 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-latest-report="2026-12-19" data-latest-hash="a3b11932508bf9dd">
+<html lang="zh-CN" data-latest-report="2026-12-20" data-latest-hash="b12ba88707be48e0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-kind" content="normal">
-<title>2026-12-19 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<title>2026-12-20 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
 <link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
 <script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
 <script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
 <script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
-<meta name="report-latest-date" content="2026-12-19">
+<meta name="report-latest-date" content="2026-12-20">
 <meta name="report-latest-stable" content="true">
 </head>
 <body>
 <div class="wrap">
-  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-19 日报 · 每日 22:00 自动更新</div>
+  <div style="padding:10px 14px;margin-bottom:14px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:13px;">固定链接 · 当前显示 2026-12-20 日报 · 每日 22:00 自动更新</div>
   <header class="site-header">
     <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
-    <span class="date-badge">2026-12-19</span>
+    <span class="date-badge">2026-12-20</span>
   </header>
 
   <main class="report">
-<h1>2026-12-19 信息日报</h1>
+<h1>2026-12-20 信息日报</h1>
 <blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
 <blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
-<blockquote>采集 6 条。</blockquote>
+<blockquote>采集 5 条。</blockquote>
 <h2>AI 大模型</h2>
 <p><strong>重要内容</strong></p>
-<h3>Agent及Skill应用（B站合集·11集）</h3>
-<p>bilibili · T8star-Aix · AI 大模型</p>
-<p>视频链接：<a href="https://space.bilibili.com/385085361/channel/collectiondetail?sid=9311721" rel="noopener noreferrer">https://space.bilibili.com/385085361/channel/collectiondetail?sid=9311721</a></p>
-<p><strong>推荐等级</strong>：推荐</p>
-<p><strong>核心问题</strong>：用 Agent + Skill 复刻爆款短视频，怎么拆镜头、怎么判断每个镜头是怎么做的、又该用哪个开源工具生成？这批 11 集实测的结论与边界在哪里？</p>
-<p><strong>关键方法 / 结论</strong>：合集按「Skill 编排—视频拆解—工具横评—本地模型」展开：①用可成长的母 SKILL 复刻爆款（拉片+帧间关系+音轨+SRT 切分→替换人物→把整套流程固化为 Skill，母 Skill 迭代越多、生成的子 Skill 越强，作者称已迭代 225 次；含自动剪辑教学，第 5 集无字幕）；②Rea-Video 只做视频逆向拆解：切镜头后按 11 类制作方式（实拍/AI 视频/数字人/3D/代码动画/录屏截图等）做证据式判断（帧率、噪点、元数据 AI 标识、物理规律、节拍、口型与人声/配乐/音效分离），输出给人看的 report.html 和给 AI 分层读取的 video.md；演示 100 秒切成 11 个镜头、12 个切点判对 9 个，初判 46% 经看图 AI 复核升到 93%，并抓出 81 句字幕导出 SRT；③横评三个开源代码动画项目：HyperFrames（约 9 万星、400+ 组件但首轮未用、版式整齐变化少、3 分 09 秒）、video-shotcraft（约 1.4 万星、124 张镜头卡+React/Remotion、镜头变化多、4 分 35 秒，商用需看授权）、ffmpeg-skill（约 5000 星、42 个 ffmpeg 工具、模板化剪辑无中文分词导致断词、每张贴纸整条重编码耗时 16 分钟，唯一做响度标准化）；结论是拆解正确不等于复刻成功，成片取决于模型能力与工具特性匹配。其余分集涉及魔改「无审核」模型、规避平台风控、逆向第三方软件与账号充值，属高风险或可能违反平台条款内容，这里只作提示、不展开、不建议模仿。</p>
-<p><strong>为什么推荐</strong>：在 AI 大模型应用里，这批内容少见地给出「Agent/Skill 落地到视频生产」的完整评测链：拆解层（Rea-Video 的证据化镜头归因+分层输出）与生成层（三种开源动画工具的成片、耗时、翻车点）都有可核对的实验记录和失败样本，可以直接借来设计自己的视频复刻流程或做选型清单；对 Skill 组织方式（母 Skill 迭代生成子 Skill、流程固化）也有直观示范。合规边界明显，只建议取方法，不要照搬其渠道与魔改模型部分。</p>
-<p><strong>适用场景</strong>：做 AI 短视频、科普动画或分镜复刻，或要评估代码动画工具时，优先看第 7、8 集（拆解与横评）和第 1、4、6 集（Skill 编排与算力渠道成本）；第 3、9、10、11 集涉及逆向软件、风控规避与无审核本地模型，仅作了解、勿模仿；第 5 集无字幕只能按目录定位。</p>
-<div class="item-fb" data-item-id="bec8dd8e78c1a2d7b4b630f1518c86180a36fcb0" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,ChatGPT,Claude,Gemini,智能体,AI Agent,多模态" data-title="Agent及Skill应用（B站合集·11集）" data-url="https://space.bilibili.com/385085361/channel/collectiondetail?sid=9311721" data-report-date="2026-12-19">
-  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
-  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
-  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
-  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div>
-<h3>用1983年的任天堂红白机运行大语言模型LLM是一种什么体验？红白机可以运行多少参数的大模型？消耗Token吗？红白机可以写唐诗吗？</h3>
-<p>bilibili · 登庸 · AI 大模型</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV16KUqzCE8z" rel="noopener noreferrer">https://www.bilibili.com/video/BV16KUqzCE8z</a></p>
+<h3>能工智人-开源快报（B站合集·23集）</h3>
+<p>bilibili · 敢抢我神棍名号 · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/17140792/channel/collectiondetail?sid=9673614" rel="noopener noreferrer">https://space.bilibili.com/17140792/channel/collectiondetail?sid=9673614</a></p>
 <p><strong>推荐等级</strong>：强烈推荐</p>
-<p><strong>核心问题</strong>：1983 年的红白机（1.79MHz、2KB 内存、无乘法指令）凭什么能自己写唐诗？这个小模型把大语言模型的哪些核心机制暴露得一清二楚？</p>
-<p><strong>关键方法 / 结论</strong>：以「逐字猜下一个字、填回去再接着猜」的自回归为主轴：先用 768 个常用字的字典把字换成编号（对比 GPT 十几万 token），每个字映射成 32 维向量表意与位置；注意力回看前文给所有字打分，换算成概率（如「春」后「风」32%、「花」17%），不总取第一名而在前八名中按概率抽签，所以每次写的诗不同。语料是 2 万首唐诗、110 万字，模型只学到共现规律（写到第六字高把握该出逗号），并不懂诗意，会出现「风风落不落」。工程上用 8 位整数与预计算平方表把乘法变成两次查表，约 4.2 万参数塞进一张卡带，每字 4 万多次乘法约 2.5 秒、一首诗约 1 分钟；训练是在现代电脑上花 2 分半完成的（红白机自训粗估 40 多年），GPT-3 的 1750 亿参数约为其 400 多万倍。落点是算法与算力是两回事，1948 年香农就用猜下一个词演示过。</p>
-<p><strong>为什么推荐</strong>：这是把分词、嵌入、注意力、概率采样、参数量级、定点化、训练与推理分离一口气串起来的极佳直观课：没有公式堆砌，却把「模型只是按概率续写」讲透，也顺手纠正「会写诗就是懂诗」的误解；特别适合 AI 大模型入门者建立直觉，或当作给同学、队友科普 LLM 原理的素材。</p>
-<p><strong>适用场景</strong>：零基础理解 LLM 推理机制、准备看 Transformer 细节前的先导；想理解端侧小模型为何能靠量化/查表压到低资源设备时也可回看；做展示或向非技术同学解释 Token、概率与参数时可直接借用这套类比。注：红白机参数、4.2 万参数、训练 2 分半等均为视频口播，属科普实验，未给复现脚本。</p>
-<div class="item-fb" data-item-id="bef7dfc03fab2a8273893961f6cc0d5d569f83e9" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,ChatGPT,Token" data-title="用1983年的任天堂红白机运行大语言模型LLM是一种什么体验？红白机可以运行多少参数的大模型？消耗Token吗？红白机可以写唐诗吗？" data-url="https://www.bilibili.com/video/BV16KUqzCE8z" data-report-date="2026-12-19">
+<p><strong>核心问题</strong>：11 月 28 日到 12 月 20 日这三周，开源 AI 圈到底出了哪些值得本地玩家关注的东西？23 期按日快报（12.20 起改名“AI快报”）的主线是 MiniMax H3 视频/音频生成生态与 ComfyUI 本地加速，加上一波新模型权重、AI 智能体和 3D/音频工具。</p>
+<p><strong>关键方法 / 结论</strong>：按主题归纳：①H3 生态是绝对主线——ComfyUI 官方把长视频接缝改成接力式逐窗采样并让 ref2VA 参考视频按窗切片；社区出了蒸馏/加速 LoRA、量化版让 16G 卡跑带声视频、权重分块搬运降低显存占用、加速缓存从近 20G 降到 0.4G，以及动作强化、角色一致性、音频驱动口型等改版；②模型权重密集发布——Qwen4 首个开源模型（30B-A3B、原生 100 万上下文）、DeepSeek V4.1 Flash 1214 权重放出（官方表：终端操作 39.2→61.1、科研任务 11.3→46.5）、MiniMax M4（2.74T 总参、66B 激活，权重预告）、Mistral 5 NANO（952B/A67B）与 Flash（4221B/A241B）预览版、Meta Muse Glimmer 1.5（30B、1M 上下文，需注意权重体积与 KV 缓存）、腾讯混元 MT3 翻译、商汤 SenseNova-Realita 实时数字人等；③本地化与工具链——ComfyUI 0.48 的 Spark 稀疏注意力降显存、聊天节点、Local Director 分镜、七个大模型同场做视频剪辑的横评、浏览器 WebGPU 跑扩散模型、3D 生成（Direct3D-V3 等）与端侧 TTS/音乐模型；④社区杂音——HuggingFace 点赞被脚本刷量的质疑、不少节点/模型只有作者自测，快报里也反复标注“需独立复测”。</p>
+<p><strong>为什么推荐</strong>：对 AI 大模型领域，这是高密度的“开源模型 + 本地推理 + 生成式工具”三周合订本：既有具体版本号、参数量、上下文长度和显存门槛，也有量化/加速/工作流层面的落地经验，比单条模型发布短视频更能建立选型全局观；对关注开源权重与本地部署的人来说，可直接当作 12 月上中旬的变动索引。</p>
+<p><strong>适用场景</strong>：做本地部署选型或搭 ComfyUI 工作流前当索引查：先看第 7、8、12、15、18、21、22、23 期的模型/权重条目圈定候选，再按第 2、5、6、9、10、12、17、19、20 期的量化与加速实践决定要不要上；不适合当系统教程。注意正文约 4 万字已截断、多集尾部有截断，模型名和速度数字来自 UP 口播与 ASR，引用前需回到对应分集、模型卡或仓库核对，且不少项目明确标注“尚无第三方复测”。</p>
+<div class="item-fb" data-item-id="cfe123edfca1a7f18400fe0811586097c40df706" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,Linux驱动,单片机,大模型,生成式AI,DeepSeek,Claude,Gemini" data-title="能工智人-开源快报（B站合集·23集）" data-url="https://space.bilibili.com/17140792/channel/collectiondetail?sid=9673614" data-report-date="2026-12-20">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div>
 <p><strong>其他相关</strong></p>
-<ul><li>老外给131个AI验笔迹：Kimi K3最像Claude，法国模型像Kimi（bilibili · 李偏胖 · AI 大模型）：[可略读] 仅 121 字口播且 ASR 失真严重：转述「老外给 131 个 AI 验笔迹」的观察——称某版 Kimi 与 Gemini 的文风最像 Claude，法国 Mistral 的模型反而像早期字节/Kimi 的模型，并强调「长得像不等于抄、更像同班同学」；模型名与数字多处转写可疑，原始研究、测试方法均无法从字幕核实，属文风相似性视角的快讯，不构成结论，引用前需… <a href="https://www.bilibili.com/video/BV1HmUzzWEgq" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="6754abdeb94c5a4edf011fa36d223449c8a2c5b3" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,Kimi,Claude" data-title="老外给131个AI验笔迹：Kimi K3最像Claude，法国模型像Kimi" data-url="https://www.bilibili.com/video/BV1HmUzzWEgq" data-report-date="2026-12-19">
+<ul><li>豆包大模型日均token调用超400万亿 字节跳动大模型业务ARR突破500亿元（bilibili · 跟陈博士学AI · AI 大模型）：[推荐] 火山引擎 12.16 大会口播：豆包大模型日均 token 调用超 400 万亿（同比约 6 倍）、大模型业务 ARR 超 500 亿元，视频生成 token 仅占推理总量约 1.4%，豆包工作 agent 日活超 1200 万、飞书企业客户相关 ARR 超 65 亿元；属单一评论源，具体口径与数字需回官方披露核对。 <a href="https://www.bilibili.com/video/BV1qVUjzEEUn" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="725ae59091df6ed7f93f728f68b54f1b8d6157c8" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,豆包,Token,视频生成" data-title="豆包大模型日均token调用超400万亿 字节跳动大模型业务ARR突破500亿元" data-url="https://www.bilibili.com/video/BV1qVUjzEEUn" data-report-date="2026-12-20">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li><li>一口气聚合77家大模型！GitHub高星开源神器实测：自动定时签到+故障无缝切换，让WorkBuddy拥有无限Token（bilibili · 悠悠古训 · AI 大模型）：[可略读] 635 字口播式推广：宣称 GitHub 高星的多模型聚合工具把 77 家平台的官方赠送额度汇到一个面板，支持统一密钥入口、余额历史、自动定时签到，以及额度耗尽或高峰拥堵时自动故障转移，让桌面智能体获得「源源不断的 Token」；口播中的星数（8.8 万）、平台名与模型名多处 ASR 失真，自动签到领额度、聚合多账号密钥可能违反各平台条款并有账号与密钥安全风… <a href="https://www.bilibili.com/video/BV1c1U5zUEhD" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="a7cda1b3b85666b109c59e9e552bcdda5ea12a9e" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,智能体,Token" data-title="一口气聚合77家大模型！GitHub高星开源神器实测：自动定时签到+故障无缝切换，让WorkBuddy拥有无限Token" data-url="https://www.bilibili.com/video/BV1c1U5zUEhD" data-report-date="2026-12-19">
+</div></li><li>科幻（B站合集·90集）（bilibili · 神勇小哪吒他爸 · AI 大模型）：[一般相关] 90 集科幻与未来科技通识解说（《日本沉没》《三体》《流浪地球》、月球/火星基地、太空电梯、马斯克与数字永生、复杂系统与涌现），只有第 90 集标题涉及“LLM 智能体社会”且无字幕，属关键词误命中，不属 AI 大模型技术内容；有字幕的仅 1–67 集，后面 23 集只有目录。 <a href="https://space.bilibili.com/435041670/channel/collectiondetail?sid=7138102" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="921f0e610c1e01fa018ecdfba191f41dd2f0c5e9" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,LLM,智能体" data-title="科幻（B站合集·90集）" data-url="https://space.bilibili.com/435041670/channel/collectiondetail?sid=7138102" data-report-date="2026-12-20">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>实拍本机真算力！20亿Token超大容量，DeepSeek V4.1-1214秒挂载到位！（bilibili · 爱谁谁谁倒霉 · AI 大模型）：[一般相关] 桌面端“挂载 DeepSeek V4.1-1214”的推广短视频：填专属兑换码领 10 万积分、内置文档/表格/演示套件，口播 ASR 失真严重、后半段是歌词，实质为带兑换码的引流广告；标题“20 亿 Token”“1214 秒挂载”等说法未获独立验证，不建议当作模型能力评测。 <a href="https://www.bilibili.com/video/BV1zUUxzLE5A" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="08e3dc6563266a9a5137e8bd85e7479028c65da1" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Token" data-title="实拍本机真算力！20亿Token超大容量，DeepSeek V4.1-1214秒挂载到位！" data-url="https://www.bilibili.com/video/BV1zUUxzLE5A" data-report-date="2026-12-20">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
@@ -69,27 +60,20 @@
 </div></li></ul>
 <h2>嵌入式 Linux</h2>
 <p><strong>重要内容</strong></p>
-<h3>【黑金云课堂】第47期 |  ZYNQ Linux 设备树，学会自定义硬件节点</h3>
-<p>bilibili · ALINX官方 · 嵌入式 Linux</p>
-<p>视频链接：<a href="https://www.bilibili.com/video/BV1eCm1z4EXK" rel="noopener noreferrer">https://www.bilibili.com/video/BV1eCm1z4EXK</a></p>
-<p><strong>推荐等级</strong>：推荐</p>
-<p><strong>核心问题</strong>：Linux 内核为什么需要设备树（Device Tree）？DTS、DTSI、DTB 分别是什么，开机时由谁加载、又怎样与驱动对上？</p>
-<p><strong>关键方法 / 结论</strong>：先讲设备树的由来：早期内核大量使用板级文件，在板级 .c 中把串口地址、Flash 等硬件信息写死，换块板子就冗余，也不符合 Linux 设计初衷；设备树用根节点—子节点的树状结构描述硬件，核心思想是把硬件描述从内核代码里分离（代码与数据分离）。再给启动链路：U-Boot 加载编译后的 dtb 并传给内核→内核解析设备树→与驱动匹配→匹配上的硬件执行驱动初始化。文件层面 dts 是源文件、dtsi 可类比头文件（如同 .c 与 .h 的关系），dts 里能写的内容基本也能写进 dtsi，dtb 是编译产物。本期计划分四段（是什么/语法/应用举例/驱动中如何调用），字幕在讲 dtb 时被截断，后三段未覆盖。</p>
-<p><strong>为什么推荐</strong>：设备树是嵌入式 Linux 驱动开发的第一道门槛——先弄懂「硬件信息从板级代码搬到数据文件」的动机，以及 U-Boot→内核→驱动匹配的链路，后面写节点、改 pinmux、读 probe 才不会只会照抄；本期用很短篇幅把概念、树结构、dts/dtsi/dtb 分工和启动时序串清，适合作为 ZYNQ/ARM Linux 驱动入门的第一块拼图。</p>
-<p><strong>适用场景</strong>：学 ZYNQ 或 ARM Linux 驱动、准备读/改设备树源码前先看；写自定义硬件节点时注意本集只到「为什么与是什么」，dts 语法、compatible 匹配和驱动里取节点属性的 demo 需看该课程后续分集或内核 Documentation。素材仅 1209 字且字幕截断，属厂商云课堂第 47 期。</p>
-<div class="item-fb" data-item-id="69072585bec717668f19cf6e88747441437869bf" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="C语言,设备树" data-title="【黑金云课堂】第47期 | ZYNQ Linux 设备树，学会自定义硬件节点" data-url="https://www.bilibili.com/video/BV1eCm1z4EXK" data-report-date="2026-12-19">
+<h3>一分钟看懂RK3588与鸿蒙（B站合集·5集）</h3>
+<p>bilibili · Aa小红花9277 · 嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/501299043/channel/collectiondetail?sid=9791944" rel="noopener noreferrer">https://space.bilibili.com/501299043/channel/collectiondetail?sid=9791944</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：RK3588 这颗 SoC 的 CPU/GPU/NPU/编解码如何分工？OpenHarmony 与 HarmonyOS 是什么关系、模型怎么放到 RK3588 的 NPU 上跑、ArkTS 的 @State 为什么能让界面自动刷新、设备树到底解决什么问题——5 集动画把“芯片→系统→模型→界面→硬件描述”串成一条入门链。</p>
+<p><strong>关键方法 / 结论</strong>：五集各有一条主线：①RK3588 是 8nm SoC（4×A76 大核 + 4×A55 小核 + GPU + 最高 6 TOPS NPU + 最高 8K60 编解码，各单元共用内存，重活交大核、AI 交 NPU）；②OpenHarmony 是开放原子基金会孵化的开源底座，HarmonyOS 是华为叠加账号/支付/地图等服务的商用版，NEXT 起不再直接运行安卓 APK，API 版本号已统一；③模型上 NPU 需转 RKNN：ONNX 用 RKNN-Toolkit2 配目标平台、量化（不支持 FP32，可选 FP16 或 INT8，INT8 更省内存更快但会掉精度，要用一小批贴近实际场景的校准图）→构建→导出 .rknn 给板端运行时加载，前后处理留在 CPU；④ArkTS @State 只观察第一层属性，改普通变量不刷新，改 @State 只重渲染用到它的组件，嵌套对象需 @Observed 加 @ObjectLink；⑤设备树把“板上有什么、接在哪、用哪个中断和引脚、开没开”写成数据：板级 .dts include 芯片 .dtsi，编成 dtb 后由 U-Boot 把地址放进 x0 交内核，内核只给 status=okay 的节点按 compatible 匹配驱动，换板主要改设备树、驱动和内核 C 代码不动。</p>
+<p><strong>为什么推荐</strong>：嵌入式 Linux 入门最容易混淆的五个概念被压成 5 个一分钟动画，合集简介还把设备树从 dtsi/dts→dtc→dtb→U-Boot 传 x0→compatible 匹配驱动→/proc/device-tree 验证的链路补全，并注明主线内核 6.3 起有 RK3588 设备树、6.11 起节点迁到 rk3588-base.dtsi。对嵌入式 Linux 领域来说，这是一张准确的概念地图，不把 NPU 部署说成调 API，也不把设备树和驱动混为一谈。</p>
+<p><strong>适用场景</strong>：嵌入式 Linux / 驱动入门第一周建立全景时看；配合 RK3588 开发板做“改 dts 换 LED 引脚”“用 RKNN-Toolkit2 转一个 YOLO 模型上 NPU”“ArkTS 写一个温度计数器页面”三个实验前先过一遍。单集字幕每集仅 350–470 字且为示意动画+AI 配音，设备树细节以合集简介为准，动手前需按自己板子的内核版本核对 dts 文件位置。</p>
+<div class="item-fb" data-item-id="486440330993331966179c02feb0a3392fd8d462" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="GPIO,设备树,NPU" data-title="一分钟看懂RK3588与鸿蒙（B站合集·5集）" data-url="https://space.bilibili.com/501299043/channel/collectiondetail?sid=9791944" data-report-date="2026-12-20">
   <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
   <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
   <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
   <span class="item-fb-status meta" role="status" aria-live="polite"></span>
 </div>
-<p><strong>其他相关</strong></p>
-<ul><li>这才是嵌入式春招该做的项目！RK3576 + STM32，音视频、AI视觉、Linux、MCU 全拿下！（bilibili · 技术探索者 · 嵌入式 Linux）：[推荐] 招生向项目介绍（1159 字口播，结尾引导加微信领资料）：以 RK3576+STM32 工业设备原型为例讲嵌入式全栈项目该怎么选——别只做应用层推拉流（与 Linux 关系浅），要覆盖 U-Boot 修改、摄像头驱动调帧率/ISP 调参，以及 Linux+MCU 协同；给出五层架构：采集层 STM32 实时采传感器经 RS485 上报，驱动与硬件接口层 BS… <a href="https://www.bilibili.com/video/BV19sUzzuE4h" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="b19a9e6db235972fa1fdb7463f78799e8fc94b9a" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,Linux驱动,OTA,MCU,STM32" data-title="这才是嵌入式春招该做的项目！RK3576 + STM32，音视频、AI视觉、Linux、MCU 全拿下！" data-url="https://www.bilibili.com/video/BV19sUzzuE4h" data-report-date="2026-12-19">
-  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
-  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
-  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
-  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
-</div></li></ul>
 <h2>未分类</h2>
 <blockquote>本期没有新的可推荐内容。</blockquote>
 <blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>

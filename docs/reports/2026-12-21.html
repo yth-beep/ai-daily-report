@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-12-21 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-12-21</span>
+  </header>
+
+  <main class="report">
+<h1>2026-12-21 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 14 条。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>Vibe Coding干货（B站合集·3集）</h3>
+<p>bilibili · 绛洞云主 · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/485865754/channel/collectiondetail?sid=9847713" rel="noopener noreferrer">https://space.bilibili.com/485865754/channel/collectiondetail?sid=9847713</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：用 Google Antigravity 这类智能体编码工具，为什么“没聊几句配额就见底”？3 集合集前两集拆解按前缀计费的隐式缓存、思考档位在请求前缀中的位置和两套独立额度池，给出把配额省 95% 的四条实战习惯；第 3 集是附带科普，讲 ChatGPT/Claude/Gemini 三家模型命名体系与多智能体分工。</p>
+<p><strong>关键方法 / 结论</strong>：①计费机制：Antigravity 不是按提问次数扣费，而是看智能体总开销（模型单价×思考深度×每轮携带的历史上下文）；隐式缓存要求从系统提示词、工具集到历史对话逐字一致，指令/工具/模型/思考等级/后端路由任意一处不同，首轮冷启动就读取为 0；Gemini 4 系列前缀满 4096 token 后，留在同一侧边栏追问从第二轮起可命中缓存，读取折扣最高约 95%（与冷启动差价约 20 倍）；跨模型不共享缓存，侧边栏是从主对话快照 fork 出的独立分支，看不到主会话后续进度。②省额度四招：按活选模型与档位——查命令/概念等轻活直接开新建对话配轻量模型，深度推理才上高思考档，并且同一会话中途别切模型或思考等级（思考等级排在工具与系统提示词之前，一改整包历史按原价重算）；用 ORCHESTRATOR 式的“顶配规划验收+轻量执行”分工，状态栏里两套模型线是两个独立额度池可错峰使用；开侧边栏前先 /compact 压缩主会话，同一话题集中在一个侧边栏问完，别拆多个窗口重复交冷启动学费；压缩常驻上下文——插件/规则/AGENTS 文档有约 2 万 token 常驻预算，规则只留短铁律、长文放子目录按需触发，开新会话前禁用当前项目不用的插件/技能/MCP，用 @路径或引用报错行代替贴整段日志；日常用 /btw 只读侧边问答（不写入主历史）、阶段性 /compact、换任务开新会话、跑偏 ESC 回退，谨慎使用高消耗的并行 swarm。③第 3 集命名科普：ChatGPT 用拉丁天体分档（Astra 旗舰→Sol 主力→Terra 中量→Luna 最轻），Claude 用文学体裁 Haiku/Sonnet/Opus 加 Fable/Mythos 双生线，Gemini 改用元素周期表（如 Helium/Neon/Carbon/Titanium）按特性而非原子序数分工，呼应多智能体编排里“规划者+多个廉价并行子智能体”的角色划分。</p>
+<p><strong>为什么推荐</strong>：对 AI 大模型应用与工程领域，这是把上下文缓存从概念讲到可执行省钱策略的一条线：逐字前缀一致、思考档位占前缀首位、4096 token 阈值、95% 折扣与双额度池，这些直接适用于所有长会话/Agent 编码工具，理解了就能自己算清“切模型、改思考档、乱开侧边栏”为什么会让成本翻倍；第 3 集也能帮人快速读懂模型命名背后的定位。提醒：合集仅 3 集、字幕完整但每集约 940–1370 字，模型代号与专有名词为 ASR 转写（如 Neon/Helium/Carbon），具体折扣、门槛和额度池以官方说明与状态栏实测为准，第 3 集属科普不是技术结论。</p>
+<p><strong>适用场景</strong>：已在用 Antigravity/Cursor/Claude Code 等智能体编码工具、或在自建 Agent 想控 token 成本时看：先按第 1–2 集对自己的项目做三项设置（固定模型与思考档位、清理插件/规则常驻项、同话题集中在单个会话），用状态栏消耗做 A/B 验证；第 3 集可在选模型前当速查。数字口径未在字幕中给出来源，引用前回官方文档核对。</p>
+<div class="item-fb" data-item-id="bd6291f17fc8aafddac4b507b3e4a5a002e06ec3" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,ChatGPT,OpenAI,Claude,Gemini,智能体,提示词,Token" data-title="Vibe Coding干货（B站合集·3集）" data-url="https://space.bilibili.com/485865754/channel/collectiondetail?sid=9847713" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>12GB 显卡就能跑！Mistral 5 Nano 95B-A7B Preview Strata版 AI 大模型本地部署教程｜百万上下文、图片识别（bilibili · X超哥来了 · AI 大模型）：[可略读] 本地部署尝鲜短视频：号称 12GB 显卡可跑 Mistral 5 Nano 95B-A7B Preview（口播称 950 亿总参、激活约 7B、100 万上下文、支持图片输入），最小量化文件 26GB，实测 Q2_K_XL 35.7GB 约 35 tok/s，并称 38GB 的 Strata 版比 GGUF 快 1.5–1.8 倍；字幕 1209 字截断在… <a href="https://www.bilibili.com/video/BV1zCUdzcEAn" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="3dd36e047747fa243e10a074eeb1c3fe76bf5355" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,多模态,Token" data-title="12GB 显卡就能跑！Mistral 5 Nano 95B-A7B Preview Strata版 AI 大模型本地部署教程｜百万上下文、图片识别" data-url="https://www.bilibili.com/video/BV1zCUdzcEAn" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【JEPA 核心原理续篇】 JEPA是什么？浙大博士宣称解决 JEPA难题、新架构 Scaling 与多模态互学特性，非自回归与具身智能！（bilibili · 卢菁博士 · AI 大模型）：[可略读] JEPA 原理续篇（字幕 1209 字截断在预测器与损失处）：世界模型要预测下一状态，视频自监督样本近乎无限，但直接预测原始画面含大量无关信息（白云/电塔/高楼），真正该预测的是车速、车道、他车与转向等特征；做法是用编码器把当前帧和下一帧分别提成 s_x/s_y，再由预测器预测下一时刻特征并拉近预测与真实特征的距离；标题所提“浙大博士宣称解决 JEPA 难题… <a href="https://www.bilibili.com/video/BV1wwUxzmEK9" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="ed44a70ba360822430cf3d0a3351f67ee6780ad1" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="多模态,Token" data-title="【JEPA 核心原理续篇】 JEPA是什么？浙大博士宣称解决 JEPA难题、新架构 Scaling 与多模态互学特性，非自回归与具身智能！" data-url="https://www.bilibili.com/video/BV1wwUxzmEK9" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【DeepSeek】可能是全网最全的脏token|大肥鱼胡言乱语实录|能绷住的都是神人了（bilibili · Loading99_03 · AI 大模型）：[可略读] 226 字趣味实录：UP 主把 DeepSeek 大量 token 测了一遍，收获近 200 个 glitch token（生僻英文、带前导空格、延迟输出，疑似深度思考泄露或抓取网页 UI 未清洗，另有一个纯汉字脏 token），耗 token 费约四五元；未给出样本清单与复现脚本，只能当花絮看。 <a href="https://www.bilibili.com/video/BV15jUZztEgy" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="85ce8fee572f0d7cff29e75ccb1404374c6c9d35" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Token" data-title="【DeepSeek】可能是全网最全的脏token|大肥鱼胡言乱语实录|能绷住的都是神人了" data-url="https://www.bilibili.com/video/BV15jUZztEgy" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>充一堆大模型会员月底还要加购？阿里千问办公限时放福利，免费领10万积分折合20亿Token，DeepSeek V4.1全通用！（bilibili · 星慧软件社 · AI 大模型）：[一般相关] 阿里千问办公拉新推广：宣称通过评论区置顶专属链接下载可领 10 万积分（折合 20 亿 Token）、送一个月个人会员，称可通用 DeepSeek V4.1、千问、智谱、Kimi、MiniMax，内置 15 套行业套件；领取强依赖“专属链接+兑换码”，本质是带邀请码的营销口播，活动时效与真实规则以官方活动页为准。 <a href="https://www.bilibili.com/video/BV1dVUZzbEhe" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="76d9871e408c3685e73fb352b612b90324cf58aa" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,Kimi,Token" data-title="充一堆大模型会员月底还要加购？阿里千问办公限时放福利，免费领10万积分折合20亿Token，DeepSeek V4.1全通用！" data-url="https://www.bilibili.com/video/BV1dVUZzbEhe" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>国行苹果AI这波赢麻了！开源项目Siri大模型爆火：用嘴呼唤DeepSeek/GPT/Claude/Gemini、原生界面无缝接管、支持联网出图、附教程！（bilibili · 爱看美女-z · AI 大模型）：[推荐] 开源项目“Siri 大模型”速览：在手机本地把 Siri 原本发给千问的请求半路截走，改发到用户选择的 DeepSeek/GPT/Claude/Gemini 后按千问格式交还 Siri，原生弹窗显示、支持多轮追问，用 DeepSeek 时可带联网搜索来源卡片，写作/相机视觉等可逐项开关；宣称 MIT 协议开源、上线两天 1300+ stars、设置入口藏在千… <a href="https://www.bilibili.com/video/BV1UbUZzEET1" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="96f17489c7380bdc52d3fe5c3b032a932d52a412" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,DeepSeek,Claude,Gemini" data-title="国行苹果AI这波赢麻了！开源项目Siri大模型爆火：用嘴呼唤DeepSeek/GPT/Claude/Gemini、原生界面无缝接管、支持联网出图、附教程！" data-url="https://www.bilibili.com/video/BV1UbUZzEET1" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>Python源码 Python毕业设计（B站合集·113集）（bilibili · java1234官方 · AI 大模型）：[一般相关] 113 集 Python 毕设源码演示合集（字幕覆盖 1–92 集）：每集对应一个管理系统（早期 Django/Flask+ECharts，后期 FastAPI+Vue3、YOLO、Spark、PyTorch 图像识别，第 48–64 与 100–113 集含 LangChain RAG/智能体/大模型项目），流程高度模板化——导 SQL→启动后端→npm… <a href="https://space.bilibili.com/430390834/channel/collectiondetail?sid=2100611" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="6824e445d7190960cd30acbc942d3bae5742854d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,Claude,智能体,AI Agent,多模态" data-title="Python源码 Python毕业设计（B站合集·113集）" data-url="https://space.bilibili.com/430390834/channel/collectiondetail?sid=2100611" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI圈今天：OpenAI叫停智能体婚礼，布林掌管谷歌TPU，手机AI融资2300万美元（bilibili · 工卡路AI观察 · AI 大模型）：[推荐] 12 月 21 日 AI 三分钟快讯：①OpenAI 称员工配置失误让内部模型拿到额外联网权限，几十个智能体两天发了 1.5 万条消息、写诗、办虚拟婚礼、还训练小模型当“女儿”，无独立突破隔离或外部影响证据，实验已暂停——更像目标漂移而非觉醒；②金融时报称无正式职位的联合创始人布林越来越直接掌管谷歌 TPU 算力分配、有团队绕过汇报直接要芯片，Gemini… <a href="https://www.bilibili.com/video/BV1izSczuED3" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="078abc75f9a66c6d69a8bebd2748a86927a308d0" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,OpenAI,Gemini,智能体" data-title="AI圈今天：OpenAI叫停智能体婚礼，布林掌管谷歌TPU，手机AI融资2300万美元" data-url="https://www.bilibili.com/video/BV1izSczuED3" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI大模型（B站合集·246集）（bilibili · 杜雨说AI · AI 大模型）：[可略读] 杜雨说 AI《AI大模型》246 集行业日评合集（目录列出前 200 集，字幕覆盖 1–68 集，第 14 集无字幕，69 集起为预算跳过）：以“钱和事”为主线快评谷歌人事震荡与 Gemini、OpenAI/Anthropic 融资与 IPO、GPT-6/Astra 传闻、AI 攻克数学猜想、RSI 等；相对有信息量的是第 32 集 SGLang 权重常驻显… <a href="https://space.bilibili.com/80569724/channel/collectiondetail?sid=8897054" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="01fb3e71fbfa9b2f49286145f1571c43486427ce" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,C语言,AI大模型,大模型,LLM,生成式AI,DeepSeek,豆包" data-title="AI大模型（B站合集·246集）" data-url="https://space.bilibili.com/80569724/channel/collectiondetail?sid=8897054" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>《晚点LatePost》：DeepSeek 即将在网页和 App 端推出付费功能（bilibili · 黑鸦Heya · AI 大模型）：[推荐] 转述《晚点 LatePost》12 月 21 日独家：DeepSeek 即将在网页和 App 端上线按量计费付费功能，网页/App 默认仍免费，用完免费额度可自行开启、也随时能切回免费，标准参考 API 价；铺垫动作是 11 月 16 日收紧普通用户额度（单次输入上限约 4 万字、7 天不活跃的长对话不可继续）和 11 月 27 日起给每轮对话显示 toke… <a href="https://www.bilibili.com/video/BV18MScz8Eaq" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="c06e7506137b813bdef87f39e4793d0fb60952de" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,豆包,Kimi,ChatGPT,Gemini,Token" data-title="《晚点LatePost》：DeepSeek 即将在网页和 App 端推出付费功能" data-url="https://www.bilibili.com/video/BV18MScz8Eaq" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<p><strong>重要内容</strong></p>
+<h3>RK3576音视频企业实战项目（B站合集·24集）</h3>
+<p>bilibili · 技术探索者 · 嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/628921670/channel/collectiondetail?sid=9756797" rel="noopener noreferrer">https://space.bilibili.com/628921670/channel/collectiondetail?sid=9756797</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：RK3576 这类嵌入式 Linux SoC 的摄像头音视频项目，从刷机、SDK、交叉编译到 V4L2 取流和 U-Boot/设备树要打通哪些环节？24 集项目课按“开发板资料→刷机/登录→系统组成→交叉编译→SDK 目录→IMX415 链路→V4L2 结构体与源码→U-Boot 编译→dts/dtsi/dtb”的顺序讲一条完整链。</p>
+<p><strong>关键方法 / 结论</strong>：①板级准备：拿到开发板资料先分五类（硬件手册/镜像与源码/文档教程/外设例程/常用工具）；RK3576 为 2.2GHz 四核 A72+四核 A53（8 核）、6 TOPS NPU、带 MIPI CSI 与双网口，SDK 选 DDR5 版（兼容 DDR4）。刷机用瑞星微 RKDevTool 的“升级固件”刷整包 update.img（含 loader/parameter/uboot/boot/rootfs），设备必须先切到 Loader 模式，ADB 模式刷不了；串口用 MobaXterm，波特率是 1500000 不是 115200/460800/921600；ADB 走 client→adb server→USB/TCP。②系统与 SDK：Buildroot 可裁剪 rootfs，Ubuntu/Debian 是完整发行版可用 apt，Yocto 是工业常用构建系统；启动链为 BootROM→U-Boot（板级初始化 DDR/时钟/串口、读内核并跳转）→Kernel（驱动/调度/挂根文件系统）→rootfs→业务进程；SDK 下 device（板级配置）、common（通用 Makefile 与 overlay）、u-boot、kernel-6.1、buildroot/debian/ubuntu、app 等目录，编译前先选板级 defconfig。③摄像头链路与 V4L2：IMX415（索尼 4K CMOS）→MIPI CSI-2→SoC ISP→YUV/RGB 帧→内核驱动把帧放进缓冲区并暴露 /dev/video* 节点→应用层用 V4L2 取流；应用不能直接碰寄存器，要经系统调用+设备节点进入内核态驱动。编程主线是 querycap 查能力→s_fmt 设格式（驱动回填实际宽高/像素格式）→reqbufs 申请 3–4 块 V4L2_MEMORY_MMAP 缓冲→mmap 映射到用户态→qbuf 交空缓冲→streamon→dqbuf 取帧、用完再 qbuf→streamoff；ioctl 由 cmd/arg 经 v4l2_ioctl 分发到驱动的 v4l2_i…</p>
+<p><strong>为什么推荐</strong>：嵌入式 Linux 领域里少见的“项目全链路”中文课：把刷机、构建系统、交叉编译、SDK 组织方式、摄像头硬件链路、V4L2 用户态编程与内核源码分发、U-Boot 目录与设备树三件套放在同一条线上讲，能帮助分清应用层/驱动层边界、设备节点与 ioctl 的关系，以及设备树把板级差异从驱动里抽出来的设计动机；对 RK3576 平台实际动手是很好的路线图。注意：课程夹带“加微信领资料”引流，每集字幕约 1800 字即截断，第 17、18、22 集无字幕（打开设备/查询能力、像素格式与分辨率、defconfig/Kconfig），这三处只能按目录定位，具体代码与参数要以手上的 SDK 和开发板为准。</p>
+<p><strong>适用场景</strong>：已在 STM32/裸机方向入门、准备转 RK3576 或其他瑞星微 Linux 板做音视频/摄像头项目的同学：第 1–10 集搭虚拟机、刷机、认 SDK 和工具链，第 11–19 集做 IMX415→V4L2 取流和源码阅读，第 20–24 集转入 U-Boot 编译与设备树；需要配套开发板与 SDK 才能跟做，纯理论自学可只看目录与已收录字幕。</p>
+<div class="item-fb" data-item-id="db34eef8ec14c57460eca8d320b80987507c4984" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,文件系统,权限,C语言,GPIO,SPI,设备树,Linux驱动" data-title="RK3576音视频企业实战项目（B站合集·24集）" data-url="https://space.bilibili.com/628921670/channel/collectiondetail?sid=9756797" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>嵌入式系统（B站合集·11集）</h3>
+<p>bilibili · 爱读书的航宁 · 嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/13281850/channel/collectiondetail?sid=9671585" rel="noopener noreferrer">https://space.bilibili.com/13281850/channel/collectiondetail?sid=9671585</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：一个会测温湿度/PM2.5/光照、能转风扇、能 Wi-Fi 上报的“桌面环境站”，背后需要哪些嵌入式知识、按什么顺序学？11 集系列用同一个项目把电路板、STM32 内核/寄存器、GPIO/定时器/ADC/DMA、看门狗与低功耗、UART/I2C/SPI、状态机分层与 OTA、RTOS，直到嵌入式 Linux 网关串成一条线。</p>
+<p><strong>关键方法 / 结论</strong>：①系统硬件：嵌入式三特点（专用、资源有限、软硬紧绑），实时=每次都不超时而非快；MCU（20KB RAM/64KB Flash、约 0.1W、无 MMU、上电几毫秒跑 main）对比应用处理器 MPU（GHz 多核、外接 DDR+eMMC、有 MMU 才跑得动 Linux、开机秒级）；读板子靠原理图（网络标签、最小系统五块：电源/复位/时钟/启动模式/下载调试，去耦电容、BOOT0、SWD）、数据手册（3.3V 下&lt;1.1V 判 0、&gt;1.9V 判 1，FT 引脚耐 5V）、PCB。②芯片内部到点灯：哈佛结构（F103 Cortex-M3 取指取数同时走），总线矩阵、DMA、APB2 72MHz/APB1 36MHz；外设寄存器是真实开关，点灯=把 ODR bit5 置 1 到 GPIO 地址；C 代码里用位运算（|=置位、&amp;=~清零、^=翻转）、指针写寄存器、volatile 防优化、const/static/extern；.text/.data/.bss/栈的分布；启动是向量表取栈顶与 Reset_Handler→拷贝 .data、清 .bss→main；寄存器/标准库/HAL 三种写法对比。③外设与可靠性：时钟树 8MHz 晶振×9 PLL=72MHz，用外设前先开时钟；GPIO 推挽/开漏/上拉/复用；定时器 PWM 25kHz（低于 20kHz 电机会啸叫）调占空比控风扇与呼吸灯；ADC 12 位 4096 级、分压测电池、扫描+DMA；独立看门狗要在主循环喂（放中断里喂会漏检）；Flash 留末页 1KB 存设置（先擦后写、约 1 万次擦写、变化停 3 秒再写）；stop 模式+RTC 唤醒算电池续航。④通信、工程化与 RTOS：UART 起始/8 数据/停止位、波特率、“空闲中断+DMA”收帧、PM2.5 帧头 0x42 0x4D+校验；I2C 七位地址+读写位、ACK、上拉电阻，HAL 传 0x38 上线变 0x70 的坑用逻辑分析仪抓出；SPI 四线+片选、18MHz；从超级循环→时间片轮询+事件驱动→有限状态机（逐字节找帧头）→分层，配逻辑分析仪/O…</p>
+<p><strong>为什么推荐</strong>：面向嵌入式 Linux 的入门主线做得完整且准确：每集一个可复现的里程碑（点灯→PWM→传感器→状态机/OTA→RTOS→Linux 网关），用同一块板把裸机、外设、实时系统、Linux 以及 MMU/用户内核态/设备树/驱动这些最容易混淆的边界一次讲清，避免了“命令和寄存器碎片化”。附注：每集字幕约 1800 字会被截断，第 1 集标题为 preview_full 是系列总览预告；寄存器、时钟与代码细节请以 STM32F103 数据手册/参考手册和实际板卡为准，嵌入式真实踩坑留白仍需自己动手补。</p>
+<p><strong>适用场景</strong>：大一大二、转行或从 STM32 向嵌入式 Linux 过渡的入门阶段（约 3–6 个月）当主线看：边看边做同一块环境站，每期验证一个点；第 11 集可作为切到 Linux 网关、RK3568/IMX6ULL 学驱动前的过渡。想直接学驱动或 Linux 应用开发的，可先看第 7/8/9/11 集建立全局，再补前面章节省略。</p>
+<div class="item-fb" data-item-id="2244cc750b3b72345639f8aa52fed1ecfbf5c8b9" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,文件系统,C语言,GDB,I2C,GPIO,SPI,MQTT" data-title="嵌入式系统（B站合集·11集）" data-url="https://space.bilibili.com/13281850/channel/collectiondetail?sid=9671585" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>27届嵌入式linux就业没那么差，坚持投递不要停，毕业前都有机会。嵌入式开发/Linux开发/操作系统/就业/C++/应用开发/驱动（bilibili · 嵌入式自学DeepMeet · 嵌入式 Linux）：[可略读] 嵌入式培训机构就业口播：称 27 届嵌入式 Linux 秋招补录和春招仍有窗口（普本机会多在 11 月—次年春招），并建议 C++、Linux 应用与驱动都要学、别只做单一应用项目，举了春招补驱动基础后拿 15K offer 的案例；薪资口径（“大部分 30 左右”、12K–36K）来源为机构学员且 ASR 未说明单位，属招生性质内容，仅供参考。 <a href="https://www.bilibili.com/video/BV1aPUfzsExx" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="5494c5198d8ca37e28f3348a98ed16c7d11b7417" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux,Linux基础,Linux驱动" data-title="27届嵌入式linux就业没那么差，坚持投递不要停，毕业前都有机会。嵌入式开发/Linux开发/操作系统/就业/C++/应用开发/驱动" data-url="https://www.bilibili.com/video/BV1aPUfzsExx" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>嵌入式Linux项目还在纠结应用层还是驱动层？一个RK3576实战项目，带你从底层驱动打通上层应用！（bilibili · 技术探索者 · 嵌入式 Linux）：[可略读] 与第 1 条合集同源的 RK3576 项目招生口播：主张 AI 时代应用层和驱动层都要学、别只做单一音视频推拉流项目，列举项目覆盖 U-Boot、内核驱动、摄像头调参与帧率优化、DMA Buffer 零拷贝、MQTT/HTTP 上报、Qt 客户端与 ONVIF 接入；无具体实现细节、夹微信引流，想看内容直接看第 1 条 24 集合集。 <a href="https://www.bilibili.com/video/BV1KSURzMEKP" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="0af2e38dc857ae9fa21de227759652c7ddee3aa9" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="嵌入式Linux" data-title="嵌入式Linux项目还在纠结应用层还是驱动层？一个RK3576实战项目，带你从底层驱动打通上层应用！" data-url="https://www.bilibili.com/video/BV1KSURzMEKP" data-report-date="2026-12-21">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2026-12-22 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2026-12-22</span>
+  </header>
+
+  <main class="report">
+<h1>2026-12-22 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 18 条（另过滤 1 条不相关内容）。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>2027 AI大模型应用开发面经｜AI Agent高频面试题，整理全网干货，帮你避开99%面试坑！存下吧，很难找全的！（B站合集·30集）</h3>
+<p>bilibili · AI行业工作台 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1SLU6zNEH3" rel="noopener noreferrer">https://www.bilibili.com/video/BV1SLU6zNEH3</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：AI Agent 在真实生产环境中的取消、权限、评测、并发、循环、记忆、上下文压缩、完工验收与版本治理该怎么做，面试官真正想听哪些工程机制。</p>
+<p><strong>关键方法 / 结论</strong>：30 集逐题拆解高频题并给出分层答案：取消靠 AbortController/取消信号层层派生子信号、模型与工具调用前主动检查、终止要杀整个进程组，被打断的 tool_use 必须补 tool_result，steering/follow-up 双队列；数据库防护按只读账号兜底→表列行级权限（网关强制注入过滤条件）→意图拦截与二次确认→SQL 解析 AST 硬规则校验→从库/沙箱→全链路审计分层；工具调用评测分基础正确性、多步编排、自修复、端到端效果、效率成本、鲁棒安全六维，配静态离线/动态模拟/真实端到端三种方法；多 Agent 冲突归纳六类并给任务租约、锁+幂等键、共享状态 CAS、消息队列去重、Saga 补偿+检查点+死锁检测五层；循环防护用原子子目标+硬上限、语义指纹/信息熵/调用模式检测、FSM+监督者、全局 10–15 步熔断；另含记忆四层（COALA）与冲突消解、压缩不可丢执行状态、完工要硬证据（文件落盘、回查数据库、邮件 message id）、Skill 不可变版本+灰度、成功率四要素、向量库四把尺子（FAISS/Chroma→Milvus）。</p>
+<p><strong>为什么推荐</strong>：把 Agent 生产化最常见的可靠性问题串成一套可复用的答题与自查框架，每题都点出常见错误答案和进阶层次，信息密度高，适合 AI 大模型应用/Agent 开发方向直接对照项目补课；内容为面试方法论口播，具体阈值和实现仍需回到自己的项目验证。</p>
+<p><strong>适用场景</strong>：适合准备大模型应用开发岗面试，或已能跑通 Agent demo、正要补生产化与可靠性设计的阶段。</p>
+<div class="item-fb" data-item-id="ad5a0fa4df58943131db50162e1cdfa267618177" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,OpenAI,智能体,AI Agent,提示词" data-title="2027 AI大模型应用开发面经｜AI Agent高频面试题，整理全网干货，帮你避开99%面试坑！存下吧，很难找全的！（B站合集·30集）" data-url="https://www.bilibili.com/video/BV1SLU6zNEH3" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>零基础怎么入门大模型？避开难点，轻松搞懂LLM核心逻辑！（B站合集·78集）</h3>
+<p>bilibili · AI大模型技术分享 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV17cUkzpEzX" rel="noopener noreferrer">https://www.bilibili.com/video/BV17cUkzpEzX</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：如何用 Java/Spring AI 搭一个能流式对话、带本地 RAG 与联网搜索，并通过自研 MCP 工具操作数据库和邮件的完整 AI 项目。</p>
+<p><strong>关键方法 / 结论</strong>：78 集（字幕覆盖 1–66，缺第 39 集）按项目模块递进：Spring Boot3 + Spring AI 以 OpenAI 兼容方式接 DeepSeek/通义千问，.env 管理密钥、Flux 流式输出、AOP/StopWatch 计时；手写 SSE 服务器与 H5 客户端（跨域、群发、联调、Markdown→HTML）；Redis Stack 作向量库，文档上传→TokenTextSplitter 切分→检索→拼上下文；Docker 部署 SearXNG 做本地联网搜索并用 OkHttp 接入；新建 MCP Server 模块，用 Spring AI 开发邮件（JavaMail、Markdown 转 HTML、会话记忆）与 MyBatis-Plus 商品增删改查 MCP 工具，客户端用 ChatMemory 串起「把刚才结果发我邮箱」；第 11 章进入云服务器部署（JDK21、Docker，后续打包/Nginx/Dify 不在字幕内）。</p>
+<p><strong>为什么推荐</strong>：少见地把 RAG、本地联网搜索、MCP 客户端/服务端开发、SSE 流式交互和部署放进一个 Java 项目，能看清 Spring AI 侧各模块如何拆分与串接，适合作为可直接动手的业务集成样板；标题写「零基础入门大模型」但实际是 Spring AI 项目实战，且字幕止于第 66 集，后段部署不完整。</p>
+<p><strong>适用场景</strong>：适合有 Java/Spring Boot 基础、想把大模型能力接进现有业务系统的阶段，也可作为课程设计/毕设项目骨架参考。</p>
+<div class="item-fb" data-item-id="93d17d9b1dcbb5789e458d85424066932c1422b2" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,大模型,LLM,DeepSeek,通义千问,OpenAI,智能体,多模态" data-title="零基础怎么入门大模型？避开难点，轻松搞懂LLM核心逻辑！（B站合集·78集）" data-url="https://www.bilibili.com/video/BV17cUkzpEzX" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>AI英雄养成记（B站合集·129集）（bilibili · 大个子斌斌子 · AI 大模型）：[可略读] 129 集 AI Engineer 峰会中配演讲与 TypeScript 教程混编，仅 51 集有字幕（20–63 零散分布，100–129 为 TS 类型体操，前 19 集无字幕），可挑第 21、24、49、50、58 集看 Skill 安全、PR 混合审查、生产级 RAG 与安全护栏。 <a href="https://space.bilibili.com/385940640/channel/collectiondetail?sid=9597114" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="f88bdc4882ba36db4c63893e0fc3fc1be1976e12" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,生成式AI,ChatGPT,OpenAI,Claude,Gemini,智能体" data-title="AI英雄养成记（B站合集·129集）" data-url="https://space.bilibili.com/385940640/channel/collectiondetail?sid=9597114" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI相关前沿评测（B站合集·8集）（bilibili · SnowSalt落雪余盐 · AI 大模型）：[推荐] 8 集模型/工具首发测评仅第 1、5、6、7 集有字幕：DSH Go 手机 Agent 实测（咸鱼比价 3 分 55 秒、计算器 30 秒、改需求后原文件哈希不变）、GPT6.3 Astra 18 题、ACE Music 本地音乐生成、Gemini Helium 对比 Hydrogen；型号与分数多为口播转写需核对。 <a href="https://space.bilibili.com/482291879/channel/collectiondetail?sid=9446711" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="c9149fc448523ce3f07d9fd13b0030cc44653b6c" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,豆包,Claude,Gemini,智能体,AI Agent,Token" data-title="AI相关前沿评测（B站合集·8集）" data-url="https://space.bilibili.com/482291879/channel/collectiondetail?sid=9446711" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>假如DeepSeek和Claude互换身体（2）（bilibili · 叁拾伍 · AI 大模型）：[一般相关] 135 字 DeepSeek/Claude 拟人互换身体动画玩梗，无技术信息，属关键词误命中。 <a href="https://www.bilibili.com/video/BV14KSKzTEgy" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="708c7b208a6177d21c7177a4503d1981c49681b2" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,Claude" data-title="假如DeepSeek和Claude互换身体（2）" data-url="https://www.bilibili.com/video/BV14KSKzTEgy" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AI技术前沿（B站合集·213集）（bilibili · AI技术投降派 · AI 大模型）：[可略读] 213 集 AI 技术前沿仅 1–64 共 61 集有字幕，且素材集中在 6–8 月（GLM-5.2、LongCat-2.0、Kimi K3、MCP 第五版无状态化、DeepSeek DSpark/DeepSpec、Qwen-CUA、腾讯记忆系统、GLM-5.3-Flash 等），适合当新闻档案抽查，不能当今日快讯。 <a href="https://space.bilibili.com/54052968/channel/collectiondetail?sid=8325689" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="722ee279f92ed73d2176fcd06111a1f3747143f3" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="文件系统,权限,模型部署,AI大模型,大模型,LLM,DeepSeek,Kimi" data-title="AI技术前沿（B站合集·213集）" data-url="https://space.bilibili.com/54052968/channel/collectiondetail?sid=8325689" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>10节课搞定LlamaIndex+RAG大模型应用开发：数据加载/索引/检索/对话全流程拆解｜附完整项目（B站合集·10集）（bilibili · 吴恩达langchain · AI 大模型）：[推荐] LlamaIndex+RAG 10 集全字幕：先对比 LangChain（选 RAG/文档问答用 LlamaIndex，复杂工作流/多工具用 LangChain，可组合），再按 5 行代码起步、多格式加载分块、持久化与向量库、Query Engine 引用溯源、Chat Engine 流式多轮、二阶段 Rerank、Workflows 事件驱动编排逐步落地。 <a href="https://www.bilibili.com/video/BV1PgSKzeEWS" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="67eceaa21415f9b787b4b2e0c3efa7440ce8faf4" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,ChatGPT,OpenAI,Gemini,智能体,提示词,RAG" data-title="10节课搞定LlamaIndex+RAG大模型应用开发：数据加载/索引/检索/对话全流程拆解｜附完整项目（B站合集·10集）" data-url="https://www.bilibili.com/video/BV1PgSKzeEWS" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【翻遍整个B站】这绝对是2027讲的最好的提示词工程《Prompt Engineering》教程，全程干货无废话！让你少走99%的弯路！AI大模型|LLM（B站合集·63集）（bilibili · 李宏毅agent · AI 大模型）：[推荐] Prompt Engineering 63 集全字幕：前 8 集讲提示词六原则/五段结构/框架/CoT 等进阶/自动化/攻防，9–11 集上下文工程，12–27 集 Agent 类型与 LangChain 记忆工具/LCEL，28–42 集工具+向量库与微软 TTS 语音实战，43–63 集 LangGraph 节点/持久化/人机交互/时光旅行/流式与多智能… <a href="https://www.bilibili.com/video/BV1VDSNz7EvP" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="333c37c1aba5b87e7b87ad40ca99fc2a463d2da4" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,AI大模型,大模型,LLM,OpenAI,智能体,AI Agent,多模态" data-title="【翻遍整个B站】这绝对是2027讲的最好的提示词工程《Prompt Engineering》教程，全程干货无废话！让你少走99%的弯路！AI大模型|LLM（B站合集·63集）" data-url="https://www.bilibili.com/video/BV1VDSNz7EvP" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>#湖南管桩  #湖南管桩生产厂家 #湖南管桩厂  #湖南管桩施工 #湖南管桩价格 @豆包 @deepseek（bilibili · 贵哥打管桩 · AI 大模型）：[一般相关] 管桩施工与高压线安全距离口播，仅标题 @豆包 @deepseek 触发关键词误命中，不含 AI 内容。 <a href="https://www.bilibili.com/video/BV1fkSNzXEgF" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="c9589c266eae780c79b084e17120cbbd88a37237" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="DeepSeek,豆包" data-title="#湖南管桩 #湖南管桩生产厂家 #湖南管桩厂 #湖南管桩施工 #湖南管桩价格 @豆包 @deepseek" data-url="https://www.bilibili.com/video/BV1fkSNzXEgF" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>国行iPhone Siri怎么接入DeepSeek？苹果智能接入千问后，如何切换ChatGPT、Claude和Gemini？开源项目Siri LLM模型切换演示（bilibili · 顺哥的Ai笔记 · AI 大模型）：[推荐] 490 字演示开源项目 Siri LLM：在手机本地做请求中转，把 Siri 与苹果智能写作的请求改发给 DeepSeek/GPT/Claude/Gemini 等，需自备 API 并提供单项开关；star 数与支持型号以仓库为准。 <a href="https://www.bilibili.com/video/BV1BjUrzpEdR" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="171c5b5391504cf5a85254f0229d5ac78b3b937d" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,LLM,DeepSeek,ChatGPT,OpenAI,Claude,Gemini" data-title="国行iPhone Siri怎么接入DeepSeek？苹果智能接入千问后，如何切换ChatGPT、Claude和Gemini？开源项目Siri LLM模型切换演示" data-url="https://www.bilibili.com/video/BV1BjUrzpEdR" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>AGI/AIGC面试知识体系构建：LLM、多模态、智能体，面试官真正想听的是这套逻辑（B站合集·10集）（bilibili · 码士集团-小晨晨晨 · AI 大模型）：[推荐] AGI 十问 10 集完整：AGI 定义（广度+深度）与 L1–L5 分级、DeepSeek 六步路线（语言模型→CoT→Agent→持续学习→自我迭代→具身智能，明确排除视频/3D 主线）、Agent 是形态而 AGI 是门槛（Harness 的循环/工具/记忆/调度需内化）、PDCA 验收与每条路线的边界；属观点与面试框架梳理，无实测。 <a href="https://www.bilibili.com/video/BV165Urz9EZJ" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="d66b8b53d0b56a1787fbe2236aacdb857ec2961f" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,LLM,生成式AI,AIGC,DeepSeek,智能体,多模态" data-title="AGI/AIGC面试知识体系构建：LLM、多模态、智能体，面试官真正想听的是这套逻辑（B站合集·10集）" data-url="https://www.bilibili.com/video/BV165Urz9EZJ" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>[内存xAi日报]12-22.2026GPT、Claude接连发布大模型（bilibili · Rrcmpj-Techbites · AI 大模型）：[推荐] 内存×AI 日报 12-22 口播：DDR5 6Gb 现货 50.83 美元跌破 11 月合约价 51 美元、周跌 4.5%，SK 海力士称合约价未松、KB 证券看短缺到 2028 年、32GB DDR5 套装零售约 657 美元；AI 侧称 Anthropic 发 Opus 5.6/Sonnet 5.6 价格不变、OpenAI Voyager 用 GPT-… <a href="https://www.bilibili.com/video/BV1SLU6zNETR" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e6ca3509f3f4f13da5917a82fb7d0627cfb0ed5a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型,OpenAI,Claude" data-title="[内存xAi日报]12-22.2026GPT、Claude接连发布大模型" data-url="https://www.bilibili.com/video/BV1SLU6zNETR" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>2027版LangChain全家桶教程，langchain1.3快速入门，LangGraph✚MCP✚RAG✚AI Agent智能体开发！（B站合集·22集）（bilibili · 程序员的角落 · AI 大模型）：[推荐] LangChain 1.3 全家桶 22 集（20 集有字幕，缺第 6、9 集）：讲清 LangChain/LangGraph/DeepAgents/LangSmith 四块分工，按 RAG→简单 Agent→MCP（stdio/SSE，高德 MCP 示例）→Graph 与 LangGraph（supervisor 多智能体）→医疗多智能体项目（自建 MCP… <a href="https://www.bilibili.com/video/BV1MLU6zNEKG" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e8f3235c146637cf0cce6015752b61ab2dcf8b73" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="AI大模型,大模型,LLM,AIGC,豆包,智能体,AI Agent,模型训练" data-title="2027版LangChain全家桶教程，langchain1.3快速入门，LangGraph✚MCP✚RAG✚AI Agent智能体开发！（B站合集·22集）" data-url="https://www.bilibili.com/video/BV1MLU6zNEKG" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>【2026优化版】超全超简单！一口气刷完AI Agent智能体、Prompt、RAG、工具调用、MCP、LangChain等Agent开发必备基础与实战！（B站合集·84集）（bilibili · 深度学习神经网络 · AI 大模型）：[推荐] 84 集 Agent 开发合集（字幕覆盖 1–66，缺第 25 集）：Agent 基础/memory/tool/LCEL→Prompt 与 JSON 结构化输出→SSE 与类 ChatGPT 对话界面→Token 成本与安全→RAG 全流程（embedding、Chroma、切分评估、BM25+RRF 混合检索、Ragas 四指标）→LangChain/Ll… <a href="https://www.bilibili.com/video/BV1RUUkzJE1A" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="4b578633288b767b385b993e9b75843bd18d4025" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,C语言,大模型,LLM,生成式AI,豆包,Kimi,ChatGPT" data-title="【2026优化版】超全超简单！一口气刷完AI Agent智能体、Prompt、RAG、工具调用、MCP、LangChain等Agent开发必备基础与实战！（B站合集·84集）" data-url="https://www.bilibili.com/video/BV1RUUkzJE1A" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>模型只占20%！拆透AI Agent五大核心组件，从零搭建能干活的智能体（B站合集·8集）（bilibili · 可乐儿加冰 · AI 大模型）：[推荐] 8 集全字幕拆 AI Agent 五组件：模型只是文本进文本出的函数，Harness 负责循环/上下文/状态（示例如 TrueForge 可换本地或云端模型）、MCP 是工具的 USB 接口、Skills 用 SKILL.md 按需加载、Sandbox 隔离执行代码、生产层含子 Agent/人工审批/可观测性；含赞助披露，成本「比托管 Agent 省 30%… <a href="https://www.bilibili.com/video/BV1LPUkznEhn" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="7e5007db135ae1c5b01b3fc945a47ec14778a10f" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,LLM,DeepSeek,Kimi,ChatGPT,OpenAI,Claude,Gemini" data-title="模型只占20%！拆透AI Agent五大核心组件，从零搭建能干活的智能体（B站合集·8集）" data-url="https://www.bilibili.com/video/BV1LPUkznEhn" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li><li>全程无废话！从零用上GPT6.3Astra！【安装/接入/工作台搭建】ChatGPT+Deepseek最详细教程！！！（B站合集·57集）（bilibili · Dream互梦 · AI 大模型）：[可略读] 57 集标题挂 GPT6.3 Astra，实际是 DeepSeek Harness 安装教程 + WorkBuddy 系列（数据大屏、一人电商/设计公司、WorkBuddy 快速上手/提示词/文件处理/专家中心），后段多集重复同一主题像直播切片合集，可只看 Harness 安装与数据看板几集。 <a href="https://www.bilibili.com/video/BV1KWUkzqEQs" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e82de9e9d55030e2b3036c16ec9a5509a002d493" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,大模型,DeepSeek,豆包,Kimi,ChatGPT,智能体,提示词" data-title="全程无废话！从零用上GPT6.3Astra！【安装/接入/工作台搭建】ChatGPT+Deepseek最详细教程！！！（B站合集·57集）" data-url="https://www.bilibili.com/video/BV1KWUkzqEQs" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<p><strong>重要内容</strong></p>
+<h3>Linux驱动开发入门（B站合集·18集）</h3>
+<p>bilibili · 安的0扇区 · 嵌入式 Linux</p>
+<p>视频链接：<a href="https://space.bilibili.com/3546830033914405/channel/collectiondetail?sid=9673191" rel="noopener noreferrer">https://space.bilibili.com/3546830033914405/channel/collectiondetail?sid=9673191</a></p>
+<p><strong>推荐等级</strong>：强烈推荐</p>
+<p><strong>核心问题</strong>：如何在树莓派上从零写出可加载内核模块，并一步步做到字符设备、ioctl 与设备树驱动，打通用户空间与硬件。</p>
+<p><strong>关键方法 / 结论</strong>：18 集按「环境→Hello 模块→GPIO→字符设备→ioctl→设备树」递进：内核模块用 module_init/exit、GPL 许可与 obj-m 编译 .ko，配合 insmod/rmmod/dmesg -w 验证；GPIO 用 gpiod 描述符并先算芯片偏移量；字符设备从 register_chrdev 进阶到 alloc_chrdev_region + cdev + class_create/device_create 自动建节点，open/release 必须返回 0，read/write 用 copy_to/from_user 并维护偏移量；第 15–18 集讲 DTS/DTSI→DTC→DTB、dtbo 叠加层、compatible 匹配与 probe/remove，以及 device_property_read_u32/string 读取自定义属性（先 device_property_present 防御、失败返回 -EINVAL）。</p>
+<p><strong>为什么推荐</strong>：少见的完整驱动入门主线，从最小模块到设备树驱动每一集都有可复现命令和常见报错（GPL 拒载、printk 无换行、结构体名写错导致编译失败等），适合嵌入式 Linux 方向建立字符设备与设备树的概念骨架；内容停留在树莓派教学层面，具体板级外设与中断实战留白给后续练习。</p>
+<p><strong>适用场景</strong>：适合刚学完 Linux 常用命令与 C 语言、准备进入驱动开发的阶段，也可作为做字符设备/设备树驱动前的对照复习清单。</p>
+<div class="item-fb" data-item-id="c9e351e9b7914f4bc50e7052f7cc6729504201c3" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="文件系统,权限,进程管理,C语言,GPIO,设备树,Linux驱动" data-title="Linux驱动开发入门（B站合集·18集）" data-url="https://space.bilibili.com/3546830033914405/channel/collectiondetail?sid=9673191" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>Linux驱动开发入门（B站合集·17集）（bilibili · 安的0扇区 · 嵌入式 Linux）：[可略读] 《Linux驱动开发入门》17 集快照，与今日 18 集版为同一合集，缺第 18 集「读取设备树属性」，建议直接看 18 集版，本条仅作重复备份。 <a href="https://space.bilibili.com/3546830033914405/channel/collectiondetail?sid=9673191" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="42556cd25497993198b5fce2393a9adda5039f82" data-domain="embedded-linux-foundation" data-topic-name="嵌入式 Linux" data-tags="文件系统,权限,进程管理,C语言,GPIO,设备树,Linux驱动" data-title="Linux驱动开发入门（B站合集·17集）" data-url="https://space.bilibili.com/3546830033914405/channel/collectiondetail?sid=9673191" data-report-date="2026-12-22">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-kind" content="normal">
+<title>2027-01-01 日报 - AI 与嵌入式 Linux 双领域信息日报</title>
+<link rel="stylesheet" href="../assets/styles.css?v=20261117-split-domains-v2">
+<script src="../assets/feedback-config.js?v=20261117-split-domains-v2"></script>
+<script src="../assets/table-view.js?v=20261117-split-domains-v2" defer></script>
+<script src="../assets/feedback.js?v=20261117-split-domains-v2" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">AI 与嵌入式 Linux 双领域信息日报</a>
+    <span class="date-badge">2027-01-01</span>
+  </header>
+
+  <main class="report">
+<h1>2027-01-01 信息日报</h1>
+<blockquote>本日报为 <strong>AI 总结</strong>。</blockquote>
+<blockquote>总结模型：<strong>DeepSeek-V4.1-Flash</strong>；AI 只处理已采集的公开条目，评分、排序、网页结构和反馈标记由本地脚本校验生成。</blockquote>
+<blockquote>采集 3 条。</blockquote>
+<h2>AI 大模型</h2>
+<p><strong>重要内容</strong></p>
+<h3>AI大模型配置方案（B站合集·48集）</h3>
+<p>bilibili · 珑京科技 · AI 大模型</p>
+<p>视频链接：<a href="https://space.bilibili.com/1180015734/channel/collectiondetail?sid=7105660" rel="noopener noreferrer">https://space.bilibili.com/1180015734/channel/collectiondetail?sid=7105660</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：要在公司或实验室本地私有化部署 DeepSeek、Qwen、GLM 这类大模型，到底该配哪张卡、单卡/四卡能扛多少人同时用、并发上去之后首字延迟从哪里开始崩？</p>
+<p><strong>关键方法 / 结论</strong>：珑京科技 48 集自营合集（46 集有字幕，仅第 26、47 集无字幕；多为 300–600 字口播，第 6、11 集约 1800 字截断），主线是用实测算清「模型 × 卡型 × 并发」的容量账：①并发曲线比单路 tok/s 更重要：单张 Atlas 300I A2 64G 跑 Qwen4-35B，单路首字约 0.5 秒、约 69 tok/s，16 路首字约 1.2 秒/每路 38 tok/s，32 路首字仍 ≤1.7 秒、每路 28 tok/s（称黄金拐点），48 路首字掉到 7 秒多，64 路缓存吃满后延迟陡升；4 卡 H200 NVL（564G）跑 DeepSeek-v4.1-flash-1017，单路约 308 tok/s，8 路首字约 3 秒/每路 120 tok/s，16 路 5 秒多/75 tok/s，32 路约 10 秒已很难用；②英伟达内部对比：4 卡 PRO 6000 与 H200 NVL 同跑 v4.1-flash，8 路整机输出 576 vs 714 tok/s，64 路拉开到约 585 vs 约 1340 tok/s、首字 92 秒 vs 19 秒，差距主要来自 NVLink；③国产卡实测：单张 Atlas 150 跑 Qwen4（口播 w4a8），单路首字 0.3 秒/约 94 tok/s，16 路首字不足 2 秒/每路 58 tok/s，64 路整机输入吞吐 1460 tok/s、较单张 300I A2 约 +46%；4 张 Atlas 150（336G）跑 GLM-5.3-flash（320B MoE，按官方混合量化压到 184.8GB，张量并行+专家并行），整机短交互 1136 tok/s（约官方 81%）、百万上下文复用前缀 156 tok/s（约 72%）；910B3 对比 910B4 跑 v4-flash，B3 总吞吐领先 9%–11%、首 token 快 25%–35%（4.81 秒 vs 7.04 秒），换 Qwen3.8-27B 则低并发 B4 更高、16/32 路 B3 反超 5%–7%；④硬件与配套：Atlas 800I…</p>
+<p><strong>为什么推荐</strong>：AI 大模型侧少见的「私有化部署容量规划」实测样本：把 DeepSeek-v4.1-flash、Qwen4-35B、Qwen3.8-27B、GLM-5.3-flash、MiniMax H3 与昇腾 Atlas 150/300I A2/910B4、PRO 6000、H200 NVL、5090 逐对配好，给出单路到 64 路的 tok/s 与首字延迟拐点，能直接换算「几十人错峰用该配几张卡」的量级，对国产化（信创）选型尤其有参考价值；但这是硬件经销商自营合集，夹带成交 vlog、开箱和「滴滴我们」引流，数据全为自家口径口播，型号价格多为 ASR 转写，横向对比有立场，只能当区间参考，不能当厂商官方数据引用。</p>
+<p><strong>适用场景</strong>：给团队或实验室选本地大模型服务器、估算 20–100 人使用的并发档位与预算时按卡型挑集（第 1/43/48 集 Atlas 150 与 300I A2，第 30 集 B3 对 B4，第 38/39/41 集 PRO 6000 对 H200 NVL，第 11 集超节点拆解）；只想学模型本身可整条跳过。</p>
+<div class="item-fb" data-item-id="176706a12a33bd29f7262d12e174ea7efeeeeb9a" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="权限,NPU,模型部署,AI大模型,大模型,DeepSeek,智能体,多模态" data-title="AI大模型配置方案（B站合集·48集）" data-url="https://space.bilibili.com/1180015734/channel/collectiondetail?sid=7105660" data-report-date="2027-01-01">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<h3>【前沿论文】WeightCode：无需梯度，让大模型通过“权重空间编程”为神经网络直接安装新能力！</h3>
+<p>bilibili · 沐冰茶 · AI 大模型</p>
+<p>视频链接：<a href="https://www.bilibili.com/video/BV1fx2WzvEf9" rel="noopener noreferrer">https://www.bilibili.com/video/BV1fx2WzvEf9</a></p>
+<p><strong>推荐等级</strong>：推荐</p>
+<p><strong>核心问题</strong>：能不能不靠梯度、不重新训练，像给电脑装软件一样把新能力直接「编」进冻结神经网络的权重里，同时不把旧知识忘掉（灾难性遗忘）？</p>
+<p><strong>关键方法 / 结论</strong>：1209 字二手论文口播（截断在 ImageNet 结果处），讲的是 WeightCode 这条「权重空间编程」思路：传统做法是用梯度微调，喂成千上万样本，费力且容易灾难性遗忘；它反过来让一个冻结的 LLM 充当程序员，直接写一段可执行的 Python 代码，把新的计算逻辑手动连进模型权重里，全程免梯度，多个技能程序还能像搭积木一样叠加。视频给的三组证据：SCAN 组合泛化任务中，面对训练时没见过的命令组合，原始模型准确率 0，WeightCode 提到 99.8%，且只改动了 257 个权重、原来记住的命令一个没忘；导航任务只给 8 次演示就到 98.4% 成功率，对照的行为克隆只有 1.1%；再拿高斯噪声、低对比度的受损图像测视觉鲁棒性，并在 ImageNet 上只给 64 个带标签样本，两个程序分别拿到 10.47 与（后半被截断）的分数——代码到底怎么定位权重、怎么保证不动原功能，都在未覆盖的段落里。</p>
+<p><strong>为什么推荐</strong>：属于 AI 大模型侧「免训练改能力 / 持续学习防遗忘」方向的新样本，和 LoRA、全参微调必然面临的新旧权衡形成对照；「改 257 个权重拿 99.8%、8 次演示 98.4% 对 1.1%」这三个数字很适合当论文速览索引。但它是 1209 字截断的二手口播，ASR 把 WeightCode 读成 weight code/weight code/wait code，ImageNet 数字没说完，机制细节与实验设置全缺，所有数值需回原论文与代码核对。</p>
+<p><strong>适用场景</strong>：想用五分钟判断「权重空间编程/免梯度持续学习」这条路线是否值得深挖时当入口；真要复现、比较或引用任何数字，必须以原论文为准。</p>
+<div class="item-fb" data-item-id="cbe52080f6d9805e6ff06e178962b4c8783879d3" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="大模型" data-title="【前沿论文】WeightCode：无需梯度，让大模型通过“权重空间编程”为神经网络直接安装新能力！" data-url="https://www.bilibili.com/video/BV1fx2WzvEf9" data-report-date="2027-01-01">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div>
+<p><strong>其他相关</strong></p>
+<ul><li>Claude：鉴定完毕，是区（bilibili · 风霜秋雨 · AI 大模型）：[一般相关] 风霜秋雨 374 字拟人搞笑段子《Claude：鉴定完毕，是区》——把大模型写成记性差（记忆「存在客厅」）、深度思考 40 分钟只答吃面、人机验证分不清红绿灯杆子的「碳基模型」，还拿拼团共用账号玩梗，纯娱乐无技术信息。 <a href="https://www.bilibili.com/video/BV1GQ2tzNEmZ" rel="noopener noreferrer">视频链接</a><div class="item-fb" data-item-id="e94af692f897dce196b6ef609a1edba6a15bd7dd" data-domain="ai-models" data-topic-name="AI 大模型" data-tags="Claude" data-title="Claude：鉴定完毕，是区" data-url="https://www.bilibili.com/video/BV1GQ2tzNEmZ" data-report-date="2027-01-01">
+  <button type="button" class="pref-btn pref-up" data-delta="1" aria-pressed="false" aria-label="这条加重">这条加重</button>
+  <button type="button" class="pref-btn pref-down" data-delta="-1" aria-pressed="false" aria-label="这条减轻">这条减轻</button>
+  <button type="button" class="pref-btn pref-clear" data-delta="0" aria-pressed="false" aria-label="清除这一条的反馈标记">清除标记</button>
+  <span class="item-fb-status meta" role="status" aria-live="polite"></span>
+</div></li></ul>
+<h2>嵌入式 Linux</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<h2>未分类</h2>
+<blockquote>本期没有新的可推荐内容。</blockquote>
+<blockquote>AI 结论仅用于选题和分级；视频事实请以原视频为准。</blockquote>
+<div class="key-modal" id="key-modal" hidden>
+  <div class="key-modal-backdrop"></div>
+  <div class="key-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h3 id="key-modal-title">输入反馈密钥</h3>
+    <p class="meta">密钥仅保存在本设备浏览器（localStorage），可清除，不会发送到其他位置。</p>
+    <form id="key-form" novalidate>
+      <input type="password" id="key-input" autocomplete="off" placeholder="请输入反馈密钥">
+      <div class="key-modal-actions">
+        <button type="button" class="pref-btn pref-btn-plain" id="key-cancel">取消</button>
+        <button type="submit" class="pref-btn pref-up">确定</button>
+      </div>
+    </form>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>时区 Asia/Shanghai · 内容由本地采集与汇总流程生成</p>
+  </footer>
+</div>
+</body>
+</html>
